@@ -1,0 +1,45 @@
+INSTALADOR SANMY CONTA
+======================
+
+PARA DISTRIBUIR A CUALQUIER PC
+------------------------------
+Ejecute en este proyecto:  EMPAQUETAR-SANMY-CONTA.bat
+
+Entregue al cliente UNO de estos archivos (en la carpeta dist\):
+
+  A) Sanmy-Conta-Setup.exe     — instalador clásico (requiere Inno Setup 6 al generar)
+  B) Sanmy-Conta-Instalador.zip — recomendado si no tiene Inno Setup
+
+INSTALACION EN LA PC DEL CLIENTE
+--------------------------------
+Opción ZIP:
+  1. Extraer Sanmy-Conta-Instalador.zip
+  2. Doble clic en INSTALAR-SANMY-CONTA.bat
+  3. Siguiente > Aceptar términos > Instalar
+  4. Icono "Sanmy Conta" en el escritorio
+
+Opción Setup.exe:
+  1. Doble clic en Sanmy-Conta-Setup.exe
+  2. Siguiente > Aceptar términos > Instalar
+
+GENERAR Setup.exe (opcional)
+----------------------------
+1. Instale Inno Setup 6: https://jrsoftware.org/isdl.php
+2. Ejecute EMPAQUETAR-SANMY-CONTA.bat de nuevo
+   (o instalador\CREAR-INSTALADOR-CONTA.bat)
+
+INSTALAR DESDE CODIGO FUENTE (desarrollo)
+-----------------------------------------
+Ejecute: INSTALAR-SANMY-CONTA.bat
+
+REQUISITOS
+----------
+- Windows 10/11
+- El paquete ZIP/Setup ya incluye Node.js y dependencias (sin internet)
+- Internet solo si instala desde código sin empaquetar
+
+CONTENIDO
+---------
+- Sanmy Conta (puerto 3010)
+- Base de datos local data\sanmy-conta.db
+- Independiente de Sanmy Restaurantes TPV

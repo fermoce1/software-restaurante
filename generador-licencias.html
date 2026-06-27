@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANMY TPV - Generador de Licencias (SOLO ADMINISTRADOR)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background: linear-gradient(135deg, #1e293b, #334155); min-height: 100vh; padding: 24px; color: #1e293b; }
+        .wrap { max-width: 820px; margin: 0 auto; }
+        .badge { display: inline-block; background: #ef4444; color: white; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+        h1 { color: white; font-size: 28px; margin-bottom: 6px; }
+        .sub { color: #cbd5e1; margin-bottom: 24px; font-size: 14px; }
+        .card { background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+        .card h2 { font-size: 18px; margin-bottom: 16px; color: #4a54be; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+        input, select { width: 100%; padding: 11px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 15px; margin-bottom: 14px; }
+        input:focus, select:focus { border-color: #4a54be; outline: none; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .btn { border: none; padding: 14px 20px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+        .btn-primario { background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; width: 100%; }
+        .btn-secundario { background: #64748b; color: white; }
+        .btn-copiar { background: #3b82f6; color: white; margin-top: 10px; }
+        .resultado { background: #ecfdf5; border: 2px solid #10b981; border-radius: 8px; padding: 16px; margin-top: 16px; }
+        .clave-generada { font-size: 22px; font-weight: bold; color: #047857; letter-spacing: 1px; word-break: break-all; }
+        .meta { font-size: 13px; color: #64748b; margin-top: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f8fafc; }
+        .aviso { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
+        .login-box { max-width: 400px; margin: 80px auto; }
+        .oculto { display: none; }
+        @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div id="pantalla-login" class="wrap login-box">
+        <div class="card">
+            <span class="badge">PRIVADO</span>
+            <h2 style="margin-bottom:8px;">Acceso administrador</h2>
+            <p class="meta" style="margin-bottom:16px;">Solo el propietario del software puede generar licencias.</p>
+            <label>Clave de administrador</label>
+            <input type="password" id="input-admin-clave" placeholder="Clave maestra">
+            <button class="btn btn-primario" onclick="intentarAccesoAdmin()">Entrar</button>
+            <p class="meta" style="margin-top:12px;">Clave por defecto: <code>SanmyAdmin2026</code> — cámbiela abajo.</p>
+        </div>
+    </div>
+
+    <div id="pantalla-generador" class="wrap oculto">
+        <span class="badge">SOLO ADMINISTRADOR</span>
+        <h1>Generador de Licencias SANMY TPV</h1>
+        <p class="sub">Crea claves firmadas que solo funcionan con su clave secreta en el TPV.</p>
+
+        <div class="card">
+            <div class="aviso">
+                <strong>Importante:</strong> No entregue este archivo a clientes. Guarde copia de cada licencia generada.
+                La clave secreta debe ser la misma en <code>licencia-sanmy.js</code> del TPV y aquí.
+            </div>
+            <h2>Nueva licencia</h2>
+            <label>Nombre del restaurante / cliente</label>
+            <input type="text" id="inp-nombre" placeholder="Ej: Restaurante El Buen Sabor">
+
+            <label>CODE PCID del equipo (del cliente) *</label>
+            <textarea id="inp-id-equipo" rows="5" placeholder="Pegue la info de PCID o solo el CODE:&#10;1056-2473-FA85-79C8-465C-0410-6C8E-3733" style="text-transform:uppercase; font-family:monospace; width:100%; padding:10px; border:2px solid #e2e8f0; border-radius:8px;"></textarea>
+            <p class="meta" style="margin-top:4px;margin-bottom:14px;">El cliente abre <strong>PCID.exe</strong>, copia la línea bajo <strong>---CODE---</strong> y se la envía a usted.</p>
+
+            <div class="grid-2">
+                <div>
+                    <label>Código cliente (4 caracteres)</label>
+                    <input type="text" id="inp-codigo" maxlength="4" placeholder="Auto" style="text-transform:uppercase;">
+                </div>
+                <div>
+                    <label>Tipo de licencia</label>
+                    <select id="inp-tipo" onchange="actualizarCamposTipo()">
+                        <option value="anual">Anual (1 año desde hoy)</option>
+                        <option value="personalizada">Fecha personalizada</option>
+                        <option value="perpetua">Perpetua (sin vencimiento)</option>
+                        <option value="prueba">Prueba (15 días)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="campo-fecha" class="oculto">
+                <label>Fecha de vencimiento</label>
+                <input type="date" id="inp-fecha">
+            </div>
+
+            <button class="btn btn-primario" onclick="generarLicencia()">🔑 Generar licencia</button>
+
+            <div id="resultado-licencia" class="resultado oculto">
+                <div>Licencia generada:</div>
+                <div id="txt-clave" class="clave-generada"></div>
+                <div id="txt-meta" class="meta"></div>
+                <button class="btn btn-copiar" onclick="copiarClave()">📋 Copiar licencia</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Historial de licencias emitidas</h2>
+            <button class="btn btn-secundario" onclick="exportarHistorial()" style="margin-bottom:12px;">💾 Exportar JSON</button>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr><th>Cliente</th><th>CODE PCID</th><th>Licencia</th><th>Vence</th><th>Tipo</th></tr>
+                    </thead>
+                    <tbody id="tabla-historial"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="licencia-sanmy.js"></script>
+    <script>
+        const CLAVE_ADMIN = 'SanmyAdmin2026';
+        const STORAGE_HISTORIAL = 'sanmy_licencias_emitidas';
+
+        document.getElementById('inp-nombre').addEventListener('input', function() {
+            if (!document.getElementById('inp-codigo').value.trim()) {
+                document.getElementById('inp-codigo').placeholder = SanmyLicencia.codigoDesdeNombre(this.value);
+            }
+        });
+
+        document.getElementById('input-admin-clave').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') intentarAccesoAdmin();
+        });
+
+        function intentarAccesoAdmin() {
+            const clave = document.getElementById('input-admin-clave').value;
+            if (clave !== CLAVE_ADMIN) {
+                alert('Clave de administrador incorrecta');
+                return;
+            }
+            document.getElementById('pantalla-login').classList.add('oculto');
+            document.getElementById('pantalla-generador').classList.remove('oculto');
+            cargarHistorial();
+        }
+
+        function actualizarCamposTipo() {
+            const tipo = document.getElementById('inp-tipo').value;
+            document.getElementById('campo-fecha').classList.toggle('oculto', tipo !== 'personalizada');
+        }
+
+        function generarLicencia() {
+            const nombre = document.getElementById('inp-nombre').value.trim();
+            if (!nombre) {
+                alert('Ingrese el nombre del cliente');
+                return;
+            }
+
+            const tipo = document.getElementById('inp-tipo').value;
+            const codigo = document.getElementById('inp-codigo').value.trim() || SanmyLicencia.codigoDesdeNombre(nombre);
+            const idEquipoRaw = document.getElementById('inp-id-equipo').value.trim();
+            const idEquipo = SanmyLicencia.extraerIdDesdeTextoGetID(idEquipoRaw) || SanmyLicencia.normalizarIdEquipo(idEquipoRaw);
+
+            if (!idEquipo) {
+                alert('Debe pegar el CODE de PCID del cliente');
+                return;
+            }
+
+            const opciones = { nombreCliente: nombre, codigoCliente: codigo, idEquipo: idEquipo };
+
+            if (tipo === 'perpetua') opciones.tipo = 'perpetua';
+            else if (tipo === 'prueba') opciones.tipo = 'prueba';
+            else if (tipo === 'personalizada') {
+                const f = document.getElementById('inp-fecha').value;
+                if (!f) { alert('Seleccione fecha de vencimiento'); return; }
+                opciones.fechaExpiracion = f.replace(/-/g, '');
+            } else opciones.tipo = 'anual';
+
+            try {
+                const lic = SanmyLicencia.generar(opciones);
+                document.getElementById('resultado-licencia').classList.remove('oculto');
+                document.getElementById('txt-clave').textContent = lic.clave;
+                document.getElementById('txt-meta').textContent =
+                    `Cliente: ${lic.nombreCliente} | ID equipo: ${lic.idEquipo} | Código máquina: ${lic.codigoEquipo} | Tipo: ${lic.tipo} | Vence: ${formatearFecha(lic.fechaExpiracion)}`;
+                guardarEnHistorial(lic);
+                cargarHistorial();
+            } catch (err) {
+                alert(err.message || 'Error al generar licencia');
+            }
+        }
+
+        function formatearFecha(yyyymmdd) {
+            if (yyyymmdd === '99991231') return 'Sin vencimiento';
+            return `${yyyymmdd.substring(6,8)}/${yyyymmdd.substring(4,6)}/${yyyymmdd.substring(0,4)}`;
+        }
+
+        function copiarClave() {
+            const clave = document.getElementById('txt-clave').textContent;
+            navigator.clipboard.writeText(clave).then(() => alert('Licencia copiada al portapapeles'));
+        }
+
+        function guardarEnHistorial(lic) {
+            const lista = JSON.parse(localStorage.getItem(STORAGE_HISTORIAL) || '[]');
+            lista.unshift(lic);
+            localStorage.setItem(STORAGE_HISTORIAL, JSON.stringify(lista.slice(0, 500)));
+        }
+
+        function cargarHistorial() {
+            const lista = JSON.parse(localStorage.getItem(STORAGE_HISTORIAL) || '[]');
+            const tbody = document.getElementById('tabla-historial');
+            tbody.innerHTML = '';
+            if (!lista.length) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#888;">Sin licencias generadas aún</td></tr>';
+                return;
+            }
+            lista.forEach(lic => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${lic.nombreCliente}</td><td><code>${SanmyLicencia.formatearCodigoPCID(lic.idEquipo) || lic.idEquipo || '-'}</code></td><td><code>${lic.clave}</code></td><td>${formatearFecha(lic.fechaExpiracion)}</td><td>${lic.tipo}</td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportarHistorial() {
+            const lista = localStorage.getItem(STORAGE_HISTORIAL) || '[]';
+            const blob = new Blob([lista], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `sanmy-licencias-${SanmyLicencia.fechaYYYYMMDD(new Date())}.json`;
+            a.click();
+        }
+
+        actualizarCamposTipo();
+    </script>
+</body>
+</html>

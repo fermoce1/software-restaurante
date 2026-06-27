@@ -1,0 +1,61 @@
+====================================
+RESPALDO SANMY RESTAURANTES TPV
+====================================
+
+Fecha: 14 de junio de 2026
+Motivo: Respaldo de seguridad antes de continuar el desarrollo
+
+====================================
+ARCHIVOS RESPALDADOS
+====================================
+
+ARCHIVOS PRINCIPALES (ACTUALES):
+- tpv-solvermedia.html (127,208 bytes) - Interfaz principal del sistema
+- tpv-solvermedia.js (22,366 bytes) - Lógica JavaScript del sistema
+- tpv-solvermedia.css (14,142 bytes) - Estilos del sistema
+- tpv-solvermedia-new.css (15,161 bytes) - Estilos alternativos
+- drag-drop.js (8,325 bytes) - Arrastrar y soltar
+- drag-drop.css (5,969 bytes) - Estilos drag-and-drop
+
+BASE DE DATOS:
+- database-schema.sql (11,072 bytes) - Estructura completa de BD SQLite
+- DATABASE_DOCUMENTATION.md (5,361 bytes) - Documentación técnica de BD
+
+PROTOTIPOS ANTERIORES (REFERENCIA):
+- tpv-completo.html, tpv-estilos.css, tpv-script.js
+- index.html, estilos.css, script.js
+- ultimo_codigo.txt
+
+====================================
+ESTADO DEL SISTEMA AL MOMENTO DEL RESPALDO
+====================================
+
+NOMBRE: Sanmy Restaurantes TPV
+ARCHIVO PRINCIPAL: tpv-solvermedia.html
+ÚLTIMA MODIFICACIÓN PRINCIPAL: 13/06/2026 07:36
+
+FUNCIONALIDADES INCLUIDAS:
+- Selección de empleados (táctil)
+- Gestión de salones y mesas
+- Facturación y comandas
+- Menú de Configuración
+- Pantalla de Gestión de Productos (teclado virtual, CABYS)
+- Pantalla de licencia
+- Asistente Samy
+- Esquema SQLite documentado
+
+====================================
+INSTRUCCIONES DE RECUPERACIÓN
+====================================
+
+Para restaurar este respaldo:
+1. Copiar los archivos de esta carpeta a la carpeta principal
+2. Reemplazar los archivos actuales
+3. Abrir tpv-solvermedia.html en el navegador y verificar
+
+Carpeta original: C:\Users\tecnosur\restaurante-prototipo\
+Carpeta respaldo: C:\Users\tecnosur\restaurante-prototipo\respaldo_2026-06-14\
+
+====================================
+FIN DEL REGISTRO
+====================================

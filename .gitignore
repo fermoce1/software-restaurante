@@ -1,0 +1,8 @@
+node_modules/
+data/
+id_equipo.txt
+sanmy-terminal-ip.txt
+*.log
+.DS_Store
+dist/
+runtime/

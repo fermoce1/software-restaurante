@@ -1,0 +1,87 @@
+====================================
+RESPALDO SANMY 8 — RESTAURANTES TPV
+====================================
+
+Versión:     Sanmy 8
+Fecha:       14 de junio de 2026
+Hora:        16:36
+Carpeta:     respaldo_sanmy8_2026-06-14_16-36
+Motivo:      Respaldo de seguridad con backend SQLite y facturación operativa
+
+====================================
+ARCHIVOS RESPALDADOS
+====================================
+
+INTERFAZ Y LÓGICA:
+- tpv-solvermedia.html (294 KB) — Interfaz principal TPV
+- tpv-solvermedia.js, tpv-solvermedia.css, tpv-solvermedia-new.css
+- sanmy-api.js — Cliente API REST
+- sanmy-tpv-integration.js — Integración HTML ↔ SQLite
+- licencia-sanmy.js — Sistema de licencias
+- generador-licencias.html
+
+BACKEND (Node.js + SQLite):
+- server.js
+- package.json, package-lock.json
+- api/routes.js — API REST completa
+- db/database.js — Módulo SQLite
+- data/sanmy.db — Base de datos con datos actuales
+
+BASE DE DATOS (esquema):
+- database-schema.sql
+- DATABASE_DOCUMENTATION.md
+
+LANZADORES:
+- ABRIR-SISTEMA.bat, INICIAR-SANMY.bat, INICIAR-SERVIDOR.bat
+- INSTALAR-SANMY.bat, PROBAR-SANMY.bat
+- ACTIVAR-LICENCIA.bat, ABRIR-PCID.bat, OBTENER-ID-EQUIPO.bat
+
+REFERENCIA / PROTOTIPOS:
+- tpv-completo.html, tpv-estilos.css, tpv-script.js
+- index.html, estilos.css, script.js, ultimo_codigo.txt
+- drag-drop.js, drag-drop.css
+
+====================================
+ESTADO DEL SISTEMA AL MOMENTO DEL RESPALDO
+====================================
+
+NOMBRE: Sanmy 8 — Restaurantes TPV
+URL:    http://localhost:3000
+
+FUNCIONALIDADES INCLUIDAS:
+- Selección de empleados (táctil) con usuarios desde BD
+- Salones y mesas dinámicos (API SQLite)
+- Facturación: abrir mesa, familias, productos, cuenta
+- Agregar productos a comanda (API corregida)
+- Cobro (efectivo, tarjeta, SINPE)
+- Envío a cocina
+- Persistencia de sesión (F5 / sessionStorage)
+- Mantenimiento: productos, familias, salones
+- Licencias + bypass desarrollo localhost
+- Instalador empaquetado (carpeta instalador/ no incluida en este respaldo)
+
+CORRECCIONES RECIENTES:
+- Clic en mesas → abre facturación (window.empleadoActivo)
+- Error SQL al agregar producto (observaciones = '')
+
+====================================
+INSTRUCCIONES DE RECUPERACIÓN
+====================================
+
+1. Copiar el contenido de esta carpeta a:
+   C:\Users\tecnosur\restaurante-prototipo\
+
+2. En la carpeta principal ejecutar:
+   npm install
+
+3. Iniciar con ABRIR-SISTEMA.bat o:
+   npm start
+
+4. Abrir http://localhost:3000 y verificar
+
+Carpeta original: C:\Users\tecnosur\restaurante-prototipo\
+Carpeta respaldo: C:\Users\tecnosur\restaurante-prototipo\respaldo_sanmy8_2026-06-14_16-36\
+
+====================================
+FIN DEL REGISTRO — SANMY 8
+====================================

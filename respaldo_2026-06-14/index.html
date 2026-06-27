@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Gestión de Mesas - Prototipo</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🍽️ Sistema de Gestión de Mesas</h1>
+            <div class="header-info">
+                <span id="fecha"></span>
+                <span id="hora"></span>
+                <span class="usuario">Usuario: Mesero 1</span>
+            </div>
+        </header>
+
+        <!-- Panel de control superior -->
+        <div class="control-panel">
+            <div class="estados-leyenda">
+                <div class="estado-item">
+                    <div class="estado-color libre"></div>
+                    <span>Libre</span>
+                </div>
+                <div class="estado-item">
+                    <div class="estado-color ocupada"></div>
+                    <span>Ocupada</span>
+                </div>
+                <div class="estado-item">
+                    <div class="estado-color reservada"></div>
+                    <span>Reservada</span>
+                </div>
+                <div class="estado-item">
+                    <div class="estado-color limpieza"></div>
+                    <span>Limpieza</span>
+                </div>
+                <div class="estado-item">
+                    <div class="estado-color cuenta"></div>
+                    <span>Cuenta</span>
+                </div>
+            </div>
+            
+            <div class="botones-accion">
+                <button class="btn btn-primary" onclick="abrirMesa()">🪑 Abrir Mesa</button>
+                <button class="btn btn-secondary" onclick="cerrarMesa()">💰 Cerrar Cuenta</button>
+                <button class="btn btn-info" onclick="verComanda()">📋 Ver Comanda</button>
+                <button class="btn btn-warning" onclick="unirCuentas()">🔗 Unir Cuentas</button>
+            </div>
+        </div>
+
+        <!-- Área principal del salón -->
+        <div class="main-content">
+            <!-- Panel lateral de información -->
+            <aside class="sidebar">
+                <div class="mesa-info" id="mesa-info" style="display: none;">
+                    <h3>Información de Mesa</h3>
+                    <div class="info-row">
+                        <span>Mesa:</span>
+                        <span id="info-numero" class="info-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Estado:</span>
+                        <span id="info-estado" class="info-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Clientes:</span>
+                        <span id="info-clientes" class="info-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Tiempo:</span>
+                        <span id="info-tiempo" class="info-value">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span>Total:</span>
+                        <span id="info-total" class="info-value">₡0</span>
+                    </div>
+                    
+                    <div class="mesa-acciones">
+                        <button class="btn btn-small" onclick="ocuparMesa()">Ocupar</button>
+                        <button class="btn btn-small" onclick="liberarMesa()">Liberar</button>
+                        <button class="btn btn-small" onclick="pedirCuenta()">Pedir Cuenta</button>
+                    </div>
+                </div>
+
+                <div class="estadisticas">
+                    <h3>Estadísticas del Salón</h3>
+                    <div class="stat-row">
+                        <span>Mesas totales:</span>
+                        <span id="stat-total" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Ocupadas:</span>
+                        <span id="stat-ocupadas" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Libres:</span>
+                        <span id="stat-libres" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Reservadas:</span>
+                        <span id="stat-reservadas" class="stat-value">0</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Plano del salón -->
+            <main class="salon-plan">
+                <div class="zona-salon" id="salon-interior">
+                    <h2>🍽️ Salón Interior</h2>
+                    <div class="mesas-container" id="mesas-interior">
+                        <!-- Las mesas se generarán dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="zona-salon" id="salon-terraza">
+                    <h2>☀️ Terraza</h2>
+                    <div class="mesas-container" id="mesas-terraza">
+                        <!-- Las mesas se generarán dinámicamente -->
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>Sistema de Gestión de Restaurantes - Prototipo</span>
+            <span id="mesas-seleccionadas">Mesas seleccionadas: 0</span>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

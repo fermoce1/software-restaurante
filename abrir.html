@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4a54be">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Abrir Sanmy TPV</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/pwa/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/landing-sanmy.css">
+</head>
+<body class="landing-body">
+    <main class="landing">
+        <div class="landing-grid" id="landing-grid">
+            <section class="landing-main">
+                <div class="landing-brand">
+                    <span class="landing-logo" aria-hidden="true">🍽️</span>
+                    <h1 class="landing-title">SANMY TPV</h1>
+                </div>
+                <p class="landing-sub">Restaurante — punto de venta</p>
+                <div id="estado-api" class="landing-badge">Comprobando servidor…</div>
+
+                <div class="landing-actions">
+                    <button type="button" id="btn-aceptar" class="landing-btn landing-btn--primary" onclick="entrarSanmy()" disabled>
+                        ✅ Abrir Sanmy
+                    </button>
+                    <button type="button" class="landing-btn landing-btn--ghost" id="btn-ver-qr" onclick="window.location.href='/qr-terminal.html'" hidden>
+                        📷 QR en pantalla completa
+                    </button>
+                </div>
+
+                <p class="landing-help" id="texto-ayuda">Comprobando servidor…</p>
+
+                <nav class="landing-links" aria-label="Enlaces">
+                    <a href="/qr-terminal.html">📷 Solo QR</a>
+                    <a href="/icono-android.html">📱 Icono Android</a>
+                </nav>
+            </section>
+
+            <aside class="landing-qr-panel" id="bloque-qr" hidden>
+                <div class="landing-qr-card">
+                    <strong>📷 Escanee con el celular (misma WiFi)</strong>
+                    <div class="landing-qr-frame">
+                        <img id="qr-img" alt="Código QR Sanmy" src="">
+                    </div>
+                    <p class="landing-qr-hint">Apunte la cámara del celular al código completo.</p>
+                    <div class="landing-url" id="url-qr-text"></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="sanmy-api.js"></script>
+    <script>
+        var servidorOk = false;
+
+        async function comprobarServidor() {
+            var badge = document.getElementById('estado-api');
+            var btn = document.getElementById('btn-aceptar');
+            var ayuda = document.getElementById('texto-ayuda');
+            try {
+                if (window.SanmyAPI) {
+                    servidorOk = await SanmyAPI.checkHealth();
+                } else {
+                    var res = await fetch('/api/health');
+                    servidorOk = res.ok;
+                }
+            } catch (e) {
+                servidorOk = false;
+            }
+
+            if (servidorOk) {
+                badge.textContent = '● Servidor listo';
+                badge.className = 'landing-badge landing-badge--ok';
+                btn.disabled = false;
+                ayuda.textContent = 'Escanee el QR con el celular o pulse Abrir Sanmy en la PC.';
+                cargarQr();
+            } else {
+                badge.textContent = '● Servidor no detectado';
+                badge.className = 'landing-badge landing-badge--error';
+                btn.disabled = false;
+                ayuda.textContent = 'Ejecute ABRIR-SISTEMA.bat y recargue esta página.';
+            }
+        }
+
+        async function cargarQr() {
+            try {
+                var res = await fetch('/api/red/terminal');
+                var data = await res.json();
+                if (data.url) {
+                    var bloque = document.getElementById('bloque-qr');
+                    var grid = document.getElementById('landing-grid');
+                    bloque.hidden = false;
+                    document.getElementById('btn-ver-qr').hidden = false;
+                    grid.classList.add('landing-grid--with-qr');
+                    document.getElementById('url-qr-text').textContent = data.url;
+                    document.getElementById('qr-img').src =
+                        '/api/red/qr.png?url=' + encodeURIComponent(data.url) + '&t=' + Date.now();
+                }
+            } catch (e) {
+                /* sin QR */
+            }
+        }
+
+        function entrarSanmy() {
+            var btn = document.getElementById('btn-aceptar');
+            btn.disabled = true;
+            btn.textContent = 'Abriendo…';
+            window.location.href = '/';
+        }
+
+        comprobarServidor();
+    </script>
+</body>
+</html>

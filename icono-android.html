@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4a54be">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Sanmy">
+    <title>Icono Sanmy — Android</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/pwa/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/pwa/icon-192.png">
+    <link rel="stylesheet" href="/landing-sanmy.css">
+    <style>
+        .landing-app-icon {
+            width: clamp(4rem, 12vw, 7rem);
+            height: clamp(4rem, 12vw, 7rem);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+            margin-bottom: var(--space-md);
+            background: #fff;
+        }
+
+        .guia-instalar--pulse {
+            animation: guia-pulse 1.2s ease 2;
+        }
+
+        @keyframes guia-pulse {
+            0%, 100% { box-shadow: var(--shadow-card); }
+            50% { box-shadow: 0 0 0 4px rgba(74, 84, 190, 0.35), var(--shadow-card); }
+        }
+    </style>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(function () {});
+        }
+        if (/Android/i.test(navigator.userAgent)) {
+            document.documentElement.classList.add('android-mobile');
+        }
+        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+            document.documentElement.classList.add('ios-mobile');
+        }
+    </script>
+</head>
+<body class="landing-body">
+    <main class="landing">
+        <div class="landing-grid landing-grid--with-qr" id="landing-grid">
+            <section class="landing-main">
+                <img class="landing-app-icon" src="/pwa/icon-192.png" alt="Sanmy" width="112" height="112">
+                <h1 class="landing-title">Icono Sanmy</h1>
+                <p class="landing-sub">Un toque en la pantalla de inicio y abre el TPV.</p>
+                <div id="estado-srv" class="landing-badge">Comprobando servidor…</div>
+                <p id="bloque-ya" class="landing-help" hidden>✅ Icono listo — abriendo Sanmy…</p>
+
+                <div class="landing-actions">
+                    <button type="button" id="btn-crear-icono" class="landing-btn landing-btn--primary" onclick="crearIcono()">
+                        📱 Crear icono Sanmy
+                    </button>
+                    <button type="button" id="btn-abrir" class="landing-btn landing-btn--ghost" onclick="abrirSanmy()">
+                        Abrir Sanmy ahora (sin icono)
+                    </button>
+                </div>
+
+                <div id="guia-android" class="guia-instalar guia-android">
+                    <h2>Cómo crear el icono en Android</h2>
+                    <ol>
+                        <li>
+                            <span class="guia-paso-num">1</span>
+                            <span>Use <strong>Chrome</strong> (no la cámara sola). Misma WiFi que la PC.</span>
+                        </li>
+                        <li>
+                            <span class="guia-paso-num">2</span>
+                            <span>Toque <strong>⋮</strong> (tres puntos, arriba a la derecha).</span>
+                        </li>
+                        <li>
+                            <span class="guia-paso-num">3</span>
+                            <span>Elija <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</span>
+                        </li>
+                        <li>
+                            <span class="guia-paso-num">4</span>
+                            <span>Confirme con <strong>Instalar</strong> o <strong>Añadir</strong>.</span>
+                        </li>
+                    </ol>
+                    <p class="guia-nota">
+                        En WiFi local Chrome no siempre muestra «Instalar» automático. El menú ⋮ siempre funciona.
+                    </p>
+                </div>
+
+                <div id="guia-ios" class="guia-instalar guia-ios">
+                    <h2>Cómo crear el icono en iPhone</h2>
+                    <ol>
+                        <li>
+                            <span class="guia-paso-num">1</span>
+                            <span>Toque <strong>Compartir</strong> (cuadrado con flecha).</span>
+                        </li>
+                        <li>
+                            <span class="guia-paso-num">2</span>
+                            <span>Elija <strong>Añadir a pantalla de inicio</strong>.</span>
+                        </li>
+                        <li>
+                            <span class="guia-paso-num">3</span>
+                            <span>Toque <strong>Añadir</strong>.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <p class="landing-url" id="url-actual" style="color:rgba(255,255,255,.85); margin-top:var(--space-md);"></p>
+            </section>
+
+            <aside class="landing-qr-panel solo-en-pc" id="bloque-qr-pc">
+                <div class="landing-qr-card">
+                    <strong>📷 Escanee desde el celular</strong>
+                    <div class="landing-qr-frame">
+                        <img id="qr-img" alt="Código QR Sanmy Android" src="">
+                    </div>
+                    <p class="landing-qr-hint">Misma WiFi — escanee y abra en Chrome del celular.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="sanmy-api.js"></script>
+    <script src="sanmy-pwa.js"></script>
+    <script>
+        function esStandalone() {
+            return (
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.matchMedia('(display-mode: fullscreen)').matches ||
+                window.navigator.standalone === true
+            );
+        }
+
+        function abrirSanmy() {
+            window.location.href = '/';
+        }
+
+        function mostrarGuiaInstalacion() {
+            var guia =
+                document.getElementById('guia-android') ||
+                document.getElementById('guia-ios');
+            if (!guia) return;
+            guia.classList.add('guia-instalar--pulse');
+            guia.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        async function crearIcono() {
+            if (typeof window.instalarAppSanmy === 'function') {
+                var ok = await window.instalarAppSanmy();
+                if (ok) return;
+            }
+            mostrarGuiaInstalacion();
+        }
+
+        if (esStandalone()) {
+            document.getElementById('bloque-ya').hidden = false;
+            document.getElementById('btn-crear-icono').hidden = true;
+            document.getElementById('btn-abrir').hidden = true;
+            var guiaA = document.getElementById('guia-android');
+            var guiaI = document.getElementById('guia-ios');
+            if (guiaA) guiaA.style.display = 'none';
+            if (guiaI) guiaI.style.display = 'none';
+            setTimeout(abrirSanmy, 600);
+        }
+
+        async function comprobar() {
+            var badge = document.getElementById('estado-srv');
+            try {
+                if (window.SanmyAPI) {
+                    var ok = await SanmyAPI.checkHealth();
+                    if (ok && SanmyAPI.setStoredServerIp) {
+                        var h = window.location.hostname;
+                        if (h && h !== 'localhost' && h !== '127.0.0.1') {
+                            SanmyAPI.setStoredServerIp(h);
+                        }
+                    }
+                    badge.textContent = ok ? '● Servidor conectado' : '● Sin servidor';
+                    badge.className = ok ? 'landing-badge landing-badge--ok' : 'landing-badge landing-badge--error';
+                }
+            } catch (e) {
+                badge.textContent = '● Sin servidor';
+                badge.className = 'landing-badge landing-badge--error';
+            }
+
+            var qrImg = document.getElementById('qr-img');
+            var port = window.location.port || '3000';
+            var urlCel = window.location.href.split('#')[0];
+
+            try {
+                var ip = window.location.hostname;
+                if (ip === 'localhost' || ip === '127.0.0.1') {
+                    var red = await fetch('/api/red/info');
+                    var data = await red.json();
+                    var ipRed = data.ip_activa || (data.ips && data.ips[0]);
+                    if (ipRed) {
+                        urlCel = 'http://' + ipRed + ':' + port + '/icono-android.html';
+                    }
+                }
+                document.getElementById('url-actual').textContent = urlCel;
+                if (qrImg) {
+                    qrImg.src = '/api/red/qr.png?url=' + encodeURIComponent(urlCel) + '&t=' + Date.now();
+                }
+            } catch (e2) {
+                var bloqueQr = document.getElementById('bloque-qr-pc');
+                if (bloqueQr) bloqueQr.hidden = true;
+            }
+        }
+
+        window.addEventListener('sanmy-installprompt', function () {
+            var guiaA = document.getElementById('guia-android');
+            var guiaI = document.getElementById('guia-ios');
+            if (guiaA) guiaA.style.display = 'none';
+            if (guiaI) guiaI.style.display = 'none';
+        });
+
+        comprobar();
+    </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANMY RESTAURANTES TPV</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #f4f9f4; }
+        
+        /* Barra Superior */
+        .header { background: linear-gradient(135deg, #4a54be, #9b51e0); color: white; padding: 15px 25px; display: flex; align-items: center; justify-content: space-between; }
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+        .logo-title { font-size: 22px; font-weight: bold; line-height: 1.2; }
+        
+        /* Botones de Navegación */
+        .nav-buttons { display: flex; gap: 10px; }
+        .nav-btn { background-color: rgba(255,255,255,0.15); border: none; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: 0.2s; }
+        .nav-btn:hover { background-color: rgba(255,255,255,0.3); }
+        .nav-btn.active { background-color: white; color: #4a54be; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        /* Sección Usuario y Total */
+        .user-total-section { display: flex; align-items: center; gap: 20px; }
+        .user-box { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+        .user-select { padding: 6px; border-radius: 6px; border: none; font-weight: bold; color: #4a54be; background-color: white; min-width: 180px; }
+        .total-box { text-align: right; font-weight: bold; }
+        .total-box span { font-size: 24px; display: block; }
+
+        /* Contenedor Principal de Módulos */
+        .main-container { padding: 30px; max-width: 1200px; margin: 0 auto; }
+        .module-section { display: none; }
+        .module-section.active { display: block; }
+
+        /* Estilos de Botones de Empleados GRANDES (Para Pantalla Táctil) */
+        .grid-empleados { display: flex; gap: 20px; margin-top: 25px; }
+        .btn-empleado-tactil { background: white; border: 2px solid #4a54be; border-radius: 12px; padding: 30px 40px; text-align: center; font-weight: bold; color: #4a54be; font-size: 18px; cursor: pointer; box-shadow: 0 6px 10px rgba(0,0,0,0.08); transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 180px; }
+        .btn-empleado-tactil:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(74, 84, 190, 0.2); background-color: #f8f9ff; }
+        .btn-empleado-tactil:active { transform: translateY(1px); }
+
+        /* Estilos de Salones y Sub-pestañas */
+        .salon-header { text-align: center; margin-bottom: 20px; }
+        .tabs-salones { display: flex; justify-content: center; gap: 15px; margin-bottom: 10px; margin-top: 15px; }
+        .zone-btn { border: none; color: white; padding: 12px 25px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.2s; }
+        .zone-btn:hover { transform: translateY(-2px); }
+        .btn-principal { background-color: #2ecc71; }
+        .btn-terraza { background-color: #ff6b81; }
+        .btn-privada { background-color: #a55eea; }
+        .modo-diseno { text-align: center; font-size: 14px; color: #7f8c8d; font-weight: bold; margin-top: 10px; letter-spacing: 1px; }
+
+        /* Grid de Mesas */
+        .mesas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 20px; margin-top: 30px; justify-items: center; }
+        .mesa-card { background: white; border: 2px solid #cbd5e1; border-radius: 4px; width: 120px; height: 120px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; }
+        .mesa-num { font-size: 32px; font-weight: bold; text-align: center; padding: 20px 0 10px 0; color: #000; }
+        .mesa-estado { text-align: center; color: white; font-size: 13px; padding: 6px 4px; font-weight: bold; }
+        .estado-disponible { background-color: #2ecc71; }
+        .estado-ocupada { background-color: #e74c3c; }
+
+        /* Estilos de Productos */
+        .grid-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; margin-top: 20px; }
+        .product-card { background: white; border-radius: 8px; padding: 20px; text-align: center; border: 1px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: bold; color: #34495e; border-top: 4px solid #9b51e0; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo-section">
+            <div style="font-size: 35px;">🍽️</div>
+            <div class="logo-title">SANMY<br>RESTAURANTES TPV</div>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="btn-nav-empleados" class="nav-btn active" onclick="cambiarModulo('empleados', this)">👥 Empleados</button>
+            <button id="btn-nav-salones" class="nav-btn" onclick="cambiarModulo('salones', this)">🏛️ Salones</button>
+            <button id="btn-nav-productos" class="nav-btn" onclick="cambiarModulo('productos', this)">📦 Productos</button>
+        </div>
+        
+        <div class="user-total-section">
+            <div class="user-box">
+                <span id="txt-usuario-activo">Usuario: Seleccione usuario</span>
+                <select id="select-usuarios" class="user-select" disabled>
+                    <option value="" disabled selected>Nadie atendiendo</option>
+                    <option value="María González">María González (Mesera)</option>
+                    <option value="Ana López">Ana López (Cajera)</option>
+                    <option value="Carlos Ruiz">Carlos Ruiz (Administrador)</option>
+                </select>
+            </div>
+            <div class="total-box">
+                Total:
+                <span>₡0</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+
+        <div id="mod-empleados" class="module-section active">
+            <h2 style="font-size: 26px; margin-bottom: 10px;">Gestión de Empleados</h2>
+            <p style="color: #666; margin-bottom: 15px;">Toque un empleado para iniciar sesión y abrir los salones:</p>
+            
+            <div class="grid-empleados">
+                <button class="btn-empleado-tactil" onclick="seleccionarUsuarioDesdeBoton('María González')">
+                    <span style="font-size: 30px;">👤</span> María González
+                </button>
+                <button class="btn-empleado-tactil" onclick="seleccionarUsuarioDesdeBoton('Ana López')">
+                    <span style="font-size: 30px;">👤</span> Ana López
+                </button>
+                <button class="btn-empleado-tactil" onclick="seleccionarUsuarioDesdeBoton('Carlos Ruiz')">
+                    <span style="font-size: 30px;">👤</span> Carlos Ruiz
+                </button>
+            </div>
+        </div>
+
+        <div id="mod-salones" class="module-section">
+            <div class="salon-header">
+                <div style="display: flex; justify-content: flex-start; gap: 30px; font-size: 18px; font-weight: bold; color: #000; margin-bottom: 20px;">
+                    <span id="lbl-usuario-salon">👤 Usuario: Ninguno</span>
+                    <span id="lbl-nombre-salon-texto">🏛️ Salón: Salón Principal</span>
+                </div>
+                
+                <div class="tabs-salones">
+                    <button class="zone-btn btn-principal" onclick="cargarZonasMesas('Salón Principal')">Salón Principal</button>
+                    <button class="zone-btn btn-terraza" onclick="cargarZonasMesas('Terraza')">Terraza</button>
+                    <button class="zone-btn btn-privada" onclick="cargarZonasMesas('Sala Privada')">Sala Privada</button>
+                </div>
+                <div class="modo-diseno">MODO DISEÑO</div>
+            </div>
+
+            <div id="contenedor-mesas" class="mesas-grid"></div>
+        </div>
+
+        <div id="mod-productos" class="module-section">
+            <h2>Catálogo de Productos</h2>
+            <div class="grid-productos">
+                <div class="product-card">🍔 Hamburguesa</div>
+                <div class="product-card">🍕 Pizza</div>
+                <div class="product-card">🍟 Papas Fritas</div>
+                <div class="product-card">🥤 Refresco</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const datosMesas = {
+            "Salón Principal": [
+                { numero: 10, estado: "disponible", texto: "10" },
+                { numero: 11, estado: "ocupada", texto: "11 - Ana" }
+            ],
+            "Terraza": [
+                { numero: 20, estado: "disponible", texto: "20" }
+            ],
+            "Sala Privada": [
+                { numero: 30, estado: "disponible", texto: "30" }
+            ]
+        };
+
+        function cambiarModulo(moduloId, botonActivo) {
+            document.querySelectorAll('.module-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById('mod-' + moduloId).classList.add('active');
+            botonActivo.classList.add('active');
+
+            if(moduloId === 'salones') {
+                cargarZonasMesas('Salón Principal');
+            }
+        }
+
+        function cargarZonasMesas(nombreSalon) {
+            document.getElementById('lbl-nombre-salon-texto').innerText = "🏛️ Salón: " + nombreSalon;
+            const contenedor = document.getElementById('contenedor-mesas');
+            contenedor.innerHTML = ""; 
+
+            const mesas = datosMesas[nombreSalon] || [];
+
+            mesas.forEach(mesa => {
+                const mesaDiv = document.createElement('div');
+                mesaDiv.className = 'mesa-card';
+                
+                const claseEstado = mesa.estado === 'disponible' ? 'estado-disponible' : 'estado-ocupada';
+
+                mesaDiv.innerHTML = `
+                    <div class="mesa-num">${mesa.numero}</div>
+                    <div class="mesa-estado ${claseEstado}">${mesa.texto}</div>
+                `;
+                contenedor.appendChild(mesaDiv);
+            });
+        }
+
+        // ¡ESTA ES LA NUEVA FUNCIÓN PARA LOS BOTONES TÁCTILES GRANDES!
+        function seleccionarUsuarioDesdeBoton(nombreUsuario) {
+            // 1. Cambia el indicador de texto de arriba
+            document.getElementById('txt-usuario-activo').innerText = "Usuario: " + nombreUsuario;
+            document.getElementById('lbl-usuario-salon').innerText = "👤 Usuario: " + nombreUsuario;
+            
+            // 2. Cambia la lista desplegable de la esquina para mostrar quién está atendiendo
+            document.getElementById('select-usuarios').value = nombreUsuario;
+            
+            // 3. Salta automáticamente a la pestaña de Salones
+            const botonSalones = document.getElementById('btn-nav-salones');
+            cambiarModulo('salones', botonSalones);
+            
+            // 4. Muestra de inmediato las mesas del Salón Principal
+            cargarZonasMesas('Salón Principal');
+        }
+    </script>
+</body>
+</html>

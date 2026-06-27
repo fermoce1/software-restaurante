@@ -1,0 +1,43 @@
+TERMINOS Y CONDICIONES DE USO
+SANMY RESTAURANTES TPV
+Versión 1.0
+
+Copyright (c) SolverMedia / Tecnosur. Todos los derechos reservados.
+
+1. ACEPTACIÓN
+Al instalar o utilizar Sanmy Restaurantes TPV ("el Software"), usted acepta
+estos terminos y condiciones. Si no esta de acuerdo, no instale el Software.
+
+2. LICENCIA DE USO
+Se le concede una licencia limitada, no exclusiva e intransferible para
+instalar y usar el Software en equipos autorizados mediante licencia valida.
+El Software requiere activacion de licencia para su uso completo.
+
+3. RESTRICCIONES
+No puede: copiar, modificar, descompilar, desensamblar, distribuir, vender
+o sublicenciar el Software sin autorizacion escrita del proveedor.
+
+4. DATOS Y RESPALDOS
+El Software almacena datos de operacion localmente. Usted es responsable de
+realizar respaldos periodicos de su informacion y base de datos.
+
+5. REQUISITOS DEL SISTEMA
+- Windows 10 o superior (64 bits recomendado)
+- Conexion a Internet para activacion de licencia y actualizaciones
+- Impresora termica compatible (opcional)
+
+6. LIMITACION DE RESPONSABILIDAD
+El Software se proporciona "tal cual". El proveedor no garantiza que el
+Software sea libre de errores. En ningun caso sera responsable por perdidas
+de datos, ingresos o daños indirectos derivados del uso del Software.
+
+7. FACTURACION ELECTRONICA
+La emision de documentos fiscales conforme a la normativa de Costa Rica
+(Hacienda) requiere configuracion adicional, certificado digital y servicios
+de un Proveedor Autorizado Calificado (PAC), cuando aplique.
+
+8. SOPORTE
+Para soporte tecnico y licencias contacte a su distribuidor autorizado
+SolverMedia / Tecnosur.
+
+Al hacer clic en "Acepto" usted confirma que ha leido y acepta estos terminos.

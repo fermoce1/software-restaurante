@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4a54be">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Sanmy">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/pwa/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/pwa/icon-192.png">
+    <title>Crear icono Sanmy</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(160deg, #4a54be 0%, #9b51e0 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            padding: 20px;
+        }
+        .panel {
+            background: #fff;
+            border-radius: 24px;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 28px 24px 32px;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(0,0,0,.2);
+        }
+        .icono-app {
+            width: 96px;
+            height: 96px;
+            border-radius: 22px;
+            margin: 0 auto 16px;
+            box-shadow: 0 8px 24px rgba(74,84,190,.35);
+        }
+        h1 { font-size: 24px; color: #4a54be; margin-bottom: 8px; }
+        .sub { color: #64748b; font-size: 15px; margin-bottom: 24px; line-height: 1.45; }
+        .btn-principal {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #4a54be, #9b51e0);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+        .btn-secundario {
+            display: block;
+            width: 100%;
+            background: #f1f5f9;
+            color: #4a54be;
+            border: 2px solid #c7d2fe;
+            border-radius: 14px;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        .pasos {
+            text-align: left;
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-top: 8px;
+        }
+        .pasos h2 { font-size: 16px; color: #334155; margin-bottom: 12px; }
+        .paso {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 15px;
+            line-height: 1.45;
+        }
+        .paso-num {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            background: #4a54be;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .ok-app {
+            display: none;
+            background: #ecfdf5;
+            border: 2px solid #22c55e;
+            color: #166534;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+        .ok-app.visible { display: block; }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <img class="icono-app" src="/pwa/icon-192.png" alt="Sanmy" width="96" height="96">
+        <h1>Icono Sanmy en su celular</h1>
+        <p class="sub">Cree un acceso directo en la pantalla de inicio. Al tocarlo, entra al TPV sin escribir la dirección.</p>
+
+        <div id="ok-app" class="ok-app">Ya está instalado como app. Abra Sanmy desde el icono en la pantalla de inicio.</div>
+
+        <button type="button" class="btn-principal" id="btn-instalar">📲 Crear icono Sanmy</button>
+        <a class="btn-secundario" href="/">▶️ Entrar al TPV ahora</a>
+
+        <div class="pasos" id="pasos-android">
+            <h2>Android (Chrome)</h2>
+            <div class="paso">
+                <span class="paso-num">1</span>
+                <span>Toque el botón <strong>Crear icono Sanmy</strong> arriba, o el menú <strong>⋮</strong> de Chrome.</span>
+            </div>
+            <div class="paso">
+                <span class="paso-num">2</span>
+                <span>Elija <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</span>
+            </div>
+            <div class="paso">
+                <span class="paso-num">3</span>
+                <span>Confirme. Verá el icono morado <strong>Sanmy</strong> junto a sus apps.</span>
+            </div>
+        </div>
+
+        <div class="pasos" id="pasos-ios" style="display:none;margin-top:12px;">
+            <h2>iPhone / iPad (Safari)</h2>
+            <div class="paso">
+                <span class="paso-num">1</span>
+                <span>Toque <strong>Compartir</strong> (cuadrado con flecha hacia arriba).</span>
+            </div>
+            <div class="paso">
+                <span class="paso-num">2</span>
+                <span><strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>.</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="sanmy-api.js"></script>
+    <script src="sanmy-pwa.js"></script>
+    <script>
+        (function () {
+            var host = window.location.hostname;
+            if (host && host !== 'localhost' && host !== '127.0.0.1' && typeof SanmyAPI !== 'undefined') {
+                SanmyAPI.setStoredServerIp(host);
+            }
+
+            if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                document.getElementById('pasos-ios').style.display = 'block';
+                document.getElementById('pasos-android').querySelector('h2').textContent = 'Si usa Chrome en Android';
+            }
+
+            if (
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.navigator.standalone === true
+            ) {
+                document.getElementById('ok-app').classList.add('visible');
+            }
+
+            document.getElementById('btn-instalar').addEventListener('click', function () {
+                if (typeof window.instalarAppSanmy === 'function') {
+                    window.instalarAppSanmy();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

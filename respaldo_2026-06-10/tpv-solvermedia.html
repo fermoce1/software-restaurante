@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanmy Restaurantes TPV</title>
+    <link rel="stylesheet" href="tpv-solvermedia.css">
+</head>
+<body>
+    <div class="tpv-container">
+        <!-- Header Principal con Navegación -->
+        <header class="main-header">
+            <div class="logo-section">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">SANMY RESTAURANTES TPV</span>
+            </div>
+            
+            <nav class="main-nav">
+                <button class="nav-tab active" data-section="empleados">👤 Empleados</button>
+                <button class="nav-tab" data-section="salones">🏛️ Salones</button>
+                <button class="nav-tab" data-section="productos">📦 Productos</button>
+            </nav>
+            
+            <div class="header-info">
+                <span id="fecha-actual" class="date-time"></span>
+                <span id="hora-actual" class="date-time"></span>
+                <span class="total-display">Total: <span id="total-general">₡0</span></span>
+            </div>
+        </header>
+
+        <!-- Panel de selección de Empleados (Paso 1) -->
+        <section class="content-section active" id="section-empleados">
+            <div class="section-header">
+                <h2>👤 Seleccione su Usuario</h2>
+                <p>Inicie sesión seleccionando su usuario</p>
+            </div>
+            <div class="empleados-grid" id="empleados-grid">
+                <!-- Los empleados se cargarán dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Panel de Mesas y Salones (Paso 2) -->
+        <section class="content-section" id="section-salones">
+            <div class="salon-selector-bar">
+                <div class="salon-info">
+                    <span class="current-user">👤 Usuario: <span id="current-usuario">-</span></span>
+                    <span class="current-salon">🏛️ Salón: <span id="current-salon">Salón 1</span></span>
+                </div>
+                <div class="salon-tabs">
+                    <button class="salon-tab active" data-salon="salon1">🏛️ Salón Principal</button>
+                    <button class="salon-tab" data-salon="salon2">☀️ Terraza</button>
+                    <button class="salon-tab" data-salon="salon3">🎉 Sala Privada</button>
+                </div>
+            </div>
+            
+            <div class="mesas-container">
+                <div class="mesas-grid" id="mesas-grid">
+                    <!-- Las mesas se cargarán dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel de Productos (Paso 3) -->
+        <section class="content-section" id="section-productos">
+            <div class="productos-header">
+                <div class="productos-nav">
+                    <button class="nav-btn" onclick="irASalones()">← Volver a Mesas</button>
+                    <div class="mesa-resumen">
+                        <span>🪑 Mesa: <span id="resumen-mesa">-</span></span>
+                        <span>👤 Cliente: <span id="resumen-clientes">-</span></span>
+                        <span>⏰ <span id="resumen-tiempo">-</span></span>
+                    </div>
+                    <button class="nav-btn btn-liberar" onclick="liberarMesaDesdeProductos()">🧹 Liberar Mesa</button>
+                </div>
+                
+                <div class="familias-tabs">
+                    <button class="familia-tab active" data-familia="todos">📋 Todos</button>
+                    <button class="familia-tab" data-familia="bebidas">🥤 Bebidas</button>
+                    <button class="familia-tab" data-familia="entradas">🥗 Entradas</button>
+                    <button class="familia-tab" data-familia="sopas">🍲 Sopas</button>
+                    <button class="familia-tab" data-familia="platos">🍛 Platos Fuertes</button>
+                    <button class="familia-tab" data-familia="postres">🍰 Postres</button>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" id="search-productos" placeholder="🔍 Buscar producto...">
+                </div>
+            </div>
+            
+            <div class="productos-main">
+                <!-- Grid de productos -->
+                <div class="productos-grid" id="productos-grid">
+                    <!-- Los productos se cargarán dinámicamente -->
+                </div>
+                
+                <!-- Panel de comanda actual -->
+                <div class="comanda-panel">
+                    <div class="comanda-header">
+                        <h3>📋 Comanda Actual</h3>
+                        <div class="comanda-totales">
+                            <span>Subtotal: <span id="comanda-subtotal">₡0</span></span>
+                            <span>IVA: <span id="comanda-iva">₡0</span></span>
+                            <span class="total">Total: <span id="comanda-total">₡0</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="comanda-items" id="comanda-items">
+                        <div class="empty-state">
+                            <span>📋</span>
+                            <p>Agrega productos a la comanda</p>
+                        </div>
+                    </div>
+                    
+                    <div class="observaciones-box">
+                        <label>📝 Observaciones a cocina:</label>
+                        <textarea id="observaciones" placeholder="Sin cebolla, picante, etc."></textarea>
+                    </div>
+                    
+                    <div class="comanda-acciones">
+                        <button class="btn-comanda btn-enviar" onclick="envarACocina()">👨‍🍳 Enviar a Cocina</button>
+                        <button class="btn-comanda btn-cobrar" onclick="cobrar()">💳 Cobrar</button>
+                        <button class="btn-comanda btn-dividir" onclick="dividirCuenta()">➗ Dividir</button>
+                        <button class="btn-comanda btn-unir" onclick="unirMesas()">🔗 Unir Mesas</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="tpv-solvermedia.js"></script>
+</body>
+</html>

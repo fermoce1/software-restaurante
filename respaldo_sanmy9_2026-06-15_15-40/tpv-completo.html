@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema TPV Restaurante - Prototipo Completo</title>
+    <link rel="stylesheet" href="tpv-estilos.css">
+</head>
+<body>
+    <div class="tpv-container">
+        <!-- Header superior -->
+        <header class="tpv-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">🍽️</span>
+                    <span class="logo-text">RESTAURANTE</span>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">👤 Mesero: Carlos</span>
+                    <span class="user-turn">🕐 Turno: Matutino</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="salon-selector">
+                    <label>Salón:</label>
+                    <select id="salon-select">
+                        <option value="interior">🍽️ Salón Interior</option>
+                        <option value="terraza">☀️ Terraza</option>
+                        <option value="privado">🎉 Sala Privada</option>
+                    </select>
+                </div>
+                <div class="mesa-info">
+                    <span class="mesa-actual">Mesa: <span id="mesa-actual-num">-</span></span>
+                    <span class="mesa-estado" id="mesa-actual-estado">Sin seleccionar</span>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="datetime">
+                    <span id="fecha-actual"></span>
+                    <span id="hora-actual"></span>
+                </div>
+                <div class="total-header">
+                    <span class="total-label">Total:</span>
+                    <span class="total-amount" id="total-general">₡0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido principal -->
+        <div class="tpv-main">
+            <!-- Panel izquierdo: Catálogo de productos -->
+            <aside class="left-panel">
+                <div class="catalogo-section">
+                    <div class="catalogo-header">
+                        <h3>📦 Catálogo de Productos</h3>
+                        <div class="search-box">
+                            <input type="text" placeholder="🔍 Buscar producto..." id="search-producto">
+                        </div>
+                    </div>
+                    
+                    <!-- Familias de productos -->
+                    <div class="familias-container">
+                        <div class="familia-tabs">
+                            <button class="familia-tab active" data-familia="todos">📋 Todos</button>
+                            <button class="familia-tab" data-familia="bebidas">🥤 Bebidas</button>
+                            <button class="familia-tab" data-familia="comidas">🍔 Comidas</button>
+                            <button class="familia-tab" data-familia="postres">🍰 Postres</button>
+                            <button class="familia-tab" data-familia="entradas">🥗 Entradas</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Grid de productos -->
+                    <div class="productos-grid" id="productos-grid">
+                        <!-- Los productos se cargarán dinámicamente -->
+                    </div>
+                </div>
+                
+                <!-- Panel de gestión -->
+                <div class="gestion-section">
+                    <div class="gestion-tabs">
+                        <button class="gestion-tab active" data-tab="mesas">🪑 Mesas</button>
+                        <button class="gestion-tab" data-tab="usuarios">👥 Usuarios</button>
+                        <button class="gestion-tab" data-tab="reportes">📊 Reportes</button>
+                    </div>
+                    
+                    <div class="gestion-content">
+                        <div class="gestion-panel active" id="panel-mesas">
+                            <div class="mesas-grid" id="mesas-grid">
+                                <!-- Mesas se cargarán dinámicamente -->
+                            </div>
+                        </div>
+                        
+                        <div class="gestion-panel" id="panel-usuarios">
+                            <div class="usuarios-list">
+                                <div class="usuario-item active">
+                                    <span class="usuario-avatar">👤</span>
+                                    <div class="usuario-details">
+                                        <span class="usuario-nombre">Carlos Rodríguez</span>
+                                        <span class="usuario-rol">Mesero</span>
+                                    </div>
+                                    <span class="usuario-status">● Activo</span>
+                                </div>
+                                <div class="usuario-item">
+                                    <span class="usuario-avatar">👩</span>
+                                    <div class="usuario-details">
+                                        <span class="usuario-nombre">María González</span>
+                                        <span class="usuario-rol">Mesera</span>
+                                    </div>
+                                    <span class="usuario-status">○ Descanso</span>
+                                </div>
+                                <div class="usuario-item">
+                                    <span class="usuario-avatar">👨‍🍳</span>
+                                    <div class="usuario-details">
+                                        <span class="usuario-nombre">Juan Pérez</span>
+                                        <span class="usuario-rol">Cocinero</span>
+                                    </div>
+                                    <span class="usuario-status">● Activo</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gestion-panel" id="panel-reportes">
+                            <div class="reportes-quick">
+                                <button class="reporte-btn">📊 Ventas del día</button>
+                                <button class="reporte-btn">🕐 Ventas por hora</button>
+                                <button class="reporte-btn">🍽️ Platillos más vendidos</button>
+                                <button class="reporte-btn">👥 Rendimiento empleados</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Panel central: Comanda actual -->
+            <main class="center-panel">
+                <div class="comanda-section">
+                    <div class="comanda-header">
+                        <h3>📋 Comanda Actual</h3>
+                        <div class="comanda-actions">
+                            <button class="comanda-btn" onclick="nuevaComanda()">➕ Nueva</button>
+                            <button class="comanda-btn" onclick="abrirMesa()">🪑 Abrir Mesa</button>
+                            <button class="comanda-btn" onclick="cerrarMesa()">💰 Cerrar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="comanda-info">
+                        <div class="info-row">
+                            <span>Mesa:</span>
+                            <span id="comanda-mesa" class="info-value">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Clientes:</span>
+                            <span id="comanda-clientes" class="info-value">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Tiempo:</span>
+                            <span id="comanda-tiempo" class="info-value">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span>Mesero:</span>
+                            <span id="comanda-mesero" class="info-value">Carlos</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Lista de productos en la comanda -->
+                    <div class="comanda-items" id="comanda-items">
+                        <div class="empty-state">
+                            <span>📋</span>
+                            <p>Selecciona una mesa y agrega productos</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Observaciones a cocina -->
+                    <div class="observaciones-section">
+                        <label>📝 Observaciones a cocina:</label>
+                        <textarea id="observaciones-cocina" placeholder="Ej: Sin cebolla, picante, etc."></textarea>
+                    </div>
+                    
+                    <!-- Acciones de comanda -->
+                    <div class="comanda-footer">
+                        <div class="totales">
+                            <div class="total-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">₡0</span>
+                            </div>
+                            <div class="total-row">
+                                <span>IVA (13%):</span>
+                                <span id="iva">₡0</span>
+                            </div>
+                            <div class="total-row main-total">
+                                <span>Total:</span>
+                                <span id="total-comanda">₡0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="comanda-botones">
+                            <button class="btn-action btn-enviar" onclick="enviarCocina()">👨‍🍳 Enviar a Cocina</button>
+                            <button class="btn-action btn-cobrar" onclick="cobrar()">💳 Cobrar</button>
+                            <button class="btn-action btn-dividir" onclick="dividirCuenta()">➗ Dividir Cuenta</button>
+                            <button class="btn-action btn-unir" onclick="unirMesas()">🔗 Unir Mesas</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Panel derecho: Acciones rápidas -->
+            <aside class="right-panel">
+                <div class="acciones-rapidas">
+                    <h3>⚡ Acciones Rápidas</h3>
+                    
+                    <div class="accion-group">
+                        <h4>🍽️ Mesa</h4>
+                        <button class="accion-btn" onclick="cambiarMesa()">🔄 Cambiar Mesa</button>
+                        <button class="accion-btn" onclick="transferirMesa()">➡️ Transferir</button>
+                        <button class="accion-btn" onclick="reservarMesa()">📅 Reservar</button>
+                        <button class="accion-btn" onclick="liberarMesa()">🧹 Liberar</button>
+                    </div>
+                    
+                    <div class="accion-group">
+                        <h4>💰 Cobro</h4>
+                        <button class="accion-btn" onclick="cobroEfectivo()">💵 Efectivo</button>
+                        <button class="accion-btn" onclick="cobroTarjeta()">💳 Tarjeta</button>
+                        <button class="accion-btn" onclick="cobroMixto()">💰+💳 Mixto</button>
+                        <button class="accion-btn" onclick="cobroCortesia()">🎁 Cortesía</button>
+                    </div>
+                    
+                    <div class="accion-group">
+                        <h4>📋 Comanda</h4>
+                        <button class="accion-btn" onclick="imprimirComanda()">🖨️ Imprimir</button>
+                        <button class="accion-btn" onclick="cancelarItem()">❌ Cancelar Item</button>
+                        <button class="accion-btn" onclick="modificarItem()">✏️ Modificar</button>
+                        <button class="accion-btn" onclick="descuento()">🏷️ Descuento</button>
+                    </div>
+                    
+                    <div class="accion-group">
+                        <h4>🔧 Sistema</h4>
+                        <button class="accion-btn" onclick="corteCaja()">📊 Corte de Caja</button>
+                        <button class="accion-btn" onclick="abrirCajon()">🔓 Abrir Cajón</button>
+                        <button class="accion-btn" onclick="sincronizar()">🔄 Sincronizar</button>
+                        <button class="accion-btn" onclick="configuracion()">⚙️ Configuración</button>
+                    </div>
+                </div>
+                
+                <!-- Estado del sistema -->
+                <div class="sistema-status">
+                    <div class="status-item">
+                        <span class="status-label">Estado:</span>
+                        <span class="status-value online">🟢 En línea</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Base de datos:</span>
+                        <span class="status-value connected">🟢 Conectado</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Cocina:</span>
+                        <span class="status-value connected">🟢 Conectado</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Última sync:</span>
+                        <span class="status-value" id="ultima-sync">Hace 2 min</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="tpv-script.js"></script>
+</body>
+</html>

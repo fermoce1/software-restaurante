@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANMY RESTAURANTES TPV</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #f4f9f4; }
+        
+        /* Pantalla de Login */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-header h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .login-header h2 {
+            color: #666;
+            font-size: 16px;
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+        
+        .login-subtitle {
+            color: #4a5568;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .login-subtitle p {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        .empleados-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .empleado-card {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .empleado-card:hover {
+            transform: translateY(-3px);
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .empleado-avatar {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .empleado-nombre {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .empleado-rol {
+            font-size: 12px;
+            color: #718096;
+        }
+        
+        /* Barra Superior */
+        .header { background: linear-gradient(135deg, #4a54be, #9b51e0); color: white; padding: 15px 25px; display: flex; align-items: center; justify-content: space-between; }
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+        .logo-title { font-size: 22px; font-weight: bold; line-height: 1.2; }
+        
+        /* Botones de Navegación */
+        .nav-buttons { display: flex; gap: 10px; }
+        .nav-btn { background-color: rgba(255,255,255,0.15); border: none; color: white; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: 0.2s; }
+        .nav-btn:hover { background-color: rgba(255,255,255,0.3); }
+        .nav-btn.active { background-color: white; color: #4a54be; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        /* Sección Usuario y Total */
+        .user-total-section { display: flex; align-items: center; gap: 20px; }
+        .user-box { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+        .user-select { padding: 6px; border-radius: 6px; border: none; font-weight: bold; color: #4a54be; cursor: pointer; }
+        .total-box { text-align: right; font-weight: bold; }
+        .total-box span { font-size: 24px; display: block; }
+
+        /* Contenedor Principal de Módulos */
+        .main-container { padding: 30px; max-width: 1200px; margin: 0 auto; }
+        .module-section { display: none; }
+        .module-section.active { display: block; }
+
+        /* Estilos de Salones y Sub-pestañas */
+        .salon-header { text-align: center; margin-bottom: 20px; }
+        .salon-header h2 { font-size: 24px; color: #333; margin-bottom: 15px; }
+        .tabs-salones { display: flex; justify-content: center; gap: 15px; margin-bottom: 10px; }
+        .zone-btn { border: none; color: white; padding: 12px 25px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.2s; }
+        .zone-btn:hover { transform: translateY(-2px); }
+        .btn-principal { background-color: #2ecc71; }
+        .btn-terraza { background-color: #ff6b81; }
+        .btn-privada { background-color: #a55eea; }
+        .modo-diseno { text-align: center; font-size: 14px; color: #7f8c8d; font-weight: bold; margin-top: 10px; letter-spacing: 1px; }
+
+        /* Grid de Mesas */
+        .mesas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 20px; margin-top: 30px; justify-items: center; }
+        .mesa-card { background: white; border: 2px solid #ddd; border-radius: 8px; width: 110px; height: 110px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); cursor: pointer; transition: 0.2s; }
+        .mesa-card:hover { transform: scale(1.05); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        .mesa-card.selected { border-color: #4a54be; box-shadow: 0 0 0 3px rgba(74, 84, 190, 0.4); }
+        .mesa-num { font-size: 28px; font-weight: bold; text-align: center; padding: 15px 0 5px 0; color: #2c3e50; }
+        .mesa-estado { text-align: center; color: white; font-size: 12px; padding: 6px 4px; font-weight: bold; }
+        .estado-disponible { background-color: #2ecc71; }
+        .estado-ocupada { background-color: #e74c3c; }
+
+        /* Estilos de Productos y Empleados */
+        .grid-placeholder { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; margin-top: 20px; }
+        .item-card { background: white; border-radius: 8px; padding: 20px; text-align: center; border: 1px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: bold; color: #34495e; }
+        .product-card { border-top: 4px solid #9b51e0; }
+        .employee-card { border-top: 4px solid #4a54be; }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla de Login -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🍽️ SANMY RESTAURANTES</h1>
+                <h2>Sistema TPV</h2>
+            </div>
+            <div class="login-subtitle">
+                <h3>👤 Seleccione su Usuario</h3>
+                <p>Inicie sesión seleccionando su usuario</p>
+            </div>
+            <div class="empleados-grid">
+                <div class="empleado-card" onclick="loginUsuario('María González')">
+                    <div class="empleado-avatar">👩‍🍳</div>
+                    <div class="empleado-nombre">María González</div>
+                    <div class="empleado-rol">Mesera</div>
+                </div>
+                <div class="empleado-card" onclick="loginUsuario('Ana López')">
+                    <div class="empleado-avatar">👩‍💼</div>
+                    <div class="empleado-nombre">Ana López</div>
+                    <div class="empleado-rol">Cajera</div>
+                </div>
+                <div class="empleado-card" onclick="loginUsuario('Carlos Ruiz')">
+                    <div class="empleado-avatar">👨‍💼</div>
+                    <div class="empleado-nombre">Carlos Ruiz</div>
+                    <div class="empleado-rol">Administrador</div>
+                </div>
+                <div class="empleado-card" onclick="loginUsuario('Pedro Sánchez')">
+                    <div class="empleado-avatar">👨‍🍳</div>
+                    <div class="empleado-nombre">Pedro Sánchez</div>
+                    <div class="empleado-rol">Mesero</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema Principal TPV (Oculto inicialmente) -->
+    <div id="tpv-system" style="display: none;">
+        <div class="header">
+            <div class="logo-section">
+                <div style="font-size: 35px;">🍽️</div>
+                <div class="logo-title">SANMY<br>RESTAURANTES TPV</div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="cambiarModulo('empleados', this)">👥 Empleados</button>
+                <button class="nav-btn" onclick="cambiarModulo('salones', this)">🏛️ Salones</button>
+                <button class="nav-btn" onclick="cambiarModulo('productos', this)">📦 Productos</button>
+            </div>
+            
+            <div class="user-total-section">
+                <div class="user-box">
+                    <span id="txt-usuario-activo">Usuario: Seleccione usuario</span>
+                    <select id="select-usuarios" class="user-select" onchange="actualizarUsuarioActivo()">
+                        <option value="" disabled selected>Seleccione usuario ▾</option>
+                        <option value="María González">María González (Mesera)</option>
+                        <option value="Ana López">Ana López (Cajera)</option>
+                        <option value="Carlos Ruiz">Carlos Ruiz (Administrador)</option>
+                        <option value="Pedro Sánchez">Pedro Sánchez (Mesero)</option>
+                    </select>
+                </div>
+                <div class="total-box">
+                    Total:
+                    <span>₡0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-container">
+
+            <div id="mod-empleados" class="module-section active">
+                <h2>Gestión de Empleados</h2>
+                <div class="grid-placeholder">
+                    <div class="item-card employee-card">👤 María González</div>
+                    <div class="item-card employee-card">👤 Ana López</div>
+                    <div class="item-card employee-card">👤 Carlos Ruiz</div>
+                    <div class="item-card employee-card">👤 Pedro Sánchez</div>
+                </div>
+            </div>
+
+            <div id="mod-salones" class="module-section">
+                <div class="salon-header">
+                    <h2 id="titulo-salon-actual">Salón Principal</h2>
+                    <div class="tabs-salones">
+                        <button class="zone-btn btn-principal" onclick="cargarZonasMesas('Salón Principal')">Salón Principal</button>
+                        <button class="zone-btn btn-terraza" onclick="cargarZonasMesas('Terraza')">Terraza</button>
+                        <button class="zone-btn btn-privada" onclick="cargarZonasMesas('Sala Privada')">Sala Privada</button>
+                    </div>
+                    <div class="modo-diseno">MODO DISEÑO</div>
+                </div>
+
+                <div id="contenedor-mesas" class="mesas-grid"></div>
+            </div>
+
+            <div id="mod-productos" class="module-section">
+                <h2>Catálogo de Productos</h2>
+                <div class="grid-placeholder">
+                    <div class="item-card product-card">🍔 Hamburguesa</div>
+                    <div class="item-card product-card">🍕 Pizza Familiar</div>
+                    <div class="item-card product-card">🍟 Papas Fritas</div>
+                    <div class="item-card product-card">🥤 Refresco Pepsi</div>
+                    <div class="item-card product-card">🍺 Cerveza Nacional</div>
+                    <div class="item-card product-card">☕ Café Espresso</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Variable para guardar el usuario actual
+        let usuarioActual = null;
+
+        // FUNCIÓN DE LOGIN
+        function loginUsuario(nombreUsuario) {
+            console.log('Usuario seleccionado:', nombreUsuario);
+            usuarioActual = nombreUsuario;
+            
+            // Ocultar pantalla de login
+            document.getElementById('login-screen').style.display = 'none';
+            
+            // Mostrar sistema TPV
+            document.getElementById('tpv-system').style.display = 'block';
+            
+            // Actualizar texto de usuario activo
+            document.getElementById('txt-usuario-activo').innerText = 'Usuario: ' + nombreUsuario;
+            
+            // Actualizar dropdown
+            document.getElementById('select-usuarios').value = nombreUsuario;
+            
+            // Cargar por defecto la sección de salones
+            cambiarModulo('salones', document.querySelector('.nav-btn:nth-child(2)'));
+        }
+
+        // Datos simulados de las mesas por cada salón
+        const datosMesas = {
+            "Salón Principal": [
+                { numero: 1, estado: "disponible", texto: "1" },
+                { numero: 2, estado: "disponible", texto: "2" },
+                { numero: 10, estado: "disponible", texto: "10" },
+                { numero: 11, estado: "ocupada", texto: "11 - Ana" }
+            ],
+            "Terraza": [
+                { numero: 20, estado: "disponible", texto: "20" },
+                { numero: 21, estado: "disponible", texto: "21" },
+                { numero: 22, estado: "ocupada", texto: "22 - Carlos" }
+            ],
+            "Sala Privada": [
+                { numero: 30, estado: "disponible", texto: "30" },
+                { numero: 31, estado: "ocupada", texto: "31 - VIP" }
+            ]
+        };
+
+        // 1. FUNCIÓN PARA CAMBIAR ENTRE EMPLEADOS, SALONES Y PRODUCTOS
+        function cambiarModulo(moduloId, botonActivo) {
+            // Ocultar todos los módulos primero
+            document.querySelectorAll('.module-section').forEach(sec => sec.classList.remove('active'));
+            // Quitar el color blanco/activo a los botones de arriba
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Mostrar el módulo que se tocó y activar su botón
+            document.getElementById('mod-' + moduloId).classList.add('active');
+            if(botonActivo) {
+                botonActivo.classList.add('active');
+            }
+
+            // Si entra a salones, cargar por defecto el Salón Principal
+            if(moduloId === 'salones') {
+                cargarZonasMesas('Salón Principal');
+            }
+        }
+
+        // 2. FUNCIÓN PARA CARGAR LAS MESAS SEGÚN EL SALÓN CLICKEADO
+        function cargarZonasMesas(nombreSalon) {
+            // Cambiar el título en la pantalla
+            document.getElementById('titulo-salon-actual').innerText = nombreSalon;
+            
+            const contenedor = document.getElementById('contenedor-mesas');
+            contenedor.innerHTML = ""; // Limpiar mesas anteriores
+
+            // Traer las mesas de este salón específico
+            const mesas = datosMesas[nombreSalon] || [];
+
+            // Crear cada mesa visualmente
+            mesas.forEach(mesa => {
+                const mesaDiv = document.createElement('div');
+                mesaDiv.className = 'mesa-card';
+                
+                // Evento por si quieres hacerle clic a la mesa
+                mesaDiv.onclick = function() {
+                    document.querySelectorAll('.mesa-card').forEach(m => m.classList.remove('selected'));
+                    mesaDiv.classList.add('selected');
+                };
+
+                const claseEstado = mesa.estado === 'disponible' ? 'estado-disponible' : 'estado-ocupada';
+
+                mesaDiv.innerHTML = `
+                    <div class="mesa-num">${mesa.numero}</div>
+                    <div class="mesa-estado ${claseEstado}">${mesa.texto}</div>
+                `;
+                contenedor.appendChild(mesaDiv);
+            });
+        }
+
+        // 3. FUNCIÓN PARA CAMBIAR DE USUARIO DESDE EL MENÚ DESPLEGABLE
+        function actualizarUsuarioActivo() {
+            const listaDesplegable = document.getElementById('select-usuarios');
+            const usuarioSeleccionado = listaDesplegable.value;
+            
+            if(usuarioSeleccionado) {
+                usuarioActual = usuarioSeleccionado;
+                // Actualiza el texto de arriba a la izquierda
+                document.getElementById('txt-usuario-activo').innerText = "Usuario: " + usuarioSeleccionado;
+            }
+        }
+    </script>
+</body>
+</html>

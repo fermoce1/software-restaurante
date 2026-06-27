@@ -1,0 +1,100 @@
+INSTALADOR SANMY RESTAURANTES TPV
+
+==================================
+
+
+
+PARA EL CLIENTE (instalacion simple)
+
+------------------------------------
+
+1. Ejecute: Sanmy-Restaurantes-TPV-Setup.exe
+
+   (o INSTALAR-SANMY.bat si instala desde carpeta de desarrollo)
+
+
+
+2. Siguiente
+
+3. Aceptar terminos y condiciones
+
+4. Instalar
+
+
+
+Se instala todo automaticamente:
+
+- Programa TPV completo
+
+- Node.js (servidor local)
+
+- Base de datos y dependencias
+
+- Acceso directo en escritorio
+
+
+
+Abrir el sistema: icono "Sanmy Restaurantes TPV" en el escritorio
+
+URL: http://localhost:3000
+
+
+
+RED LOCAL (servidor + terminales)
+
+---------------------------------
+
+Servidor: CONFIGURAR-SERVIDOR-RED.bat, ABRIR-SISTEMA.bat, MOSTRAR-IP-SERVIDOR.bat
+
+Terminales: ABRIR-TERMINAL.bat, CREAR-ICONO-TERMINAL.bat
+
+TPV: Configuracion > Red y Terminales
+
+
+
+PARA CREAR EL Setup.exe (distribuidor)
+
+--------------------------------------
+
+Opcion A - Instalador profesional (.exe):
+
+1. Instale Inno Setup 6: https://jrsoftware.org/isdl.php
+
+2. Ejecute: instalador\CREAR-INSTALADOR.bat
+
+3. Entregue: instalador\dist\Sanmy-Restaurantes-TPV-Setup.exe
+
+
+
+Opcion B - ZIP listo para usar (sin Inno Setup):
+
+1. Ejecute: instalador\EMPAQUETAR-ZIP.bat
+
+2. Entregue: dist\Sanmy-Restaurantes-TPV.zip
+
+3. Cliente descomprime y ejecuta ABRIR-SISTEMA.bat
+
+
+
+Opcion C - Instalador grafico desde carpeta de desarrollo:
+
+   Ejecute INSTALAR-SANMY.bat en la raiz del proyecto
+
+
+
+
+
+DESINSTALAR
+
+-----------
+
+Menu Inicio > Sanmy Restaurantes TPV > Desinstalar Sanmy TPV
+
+
+
+SOPORTE
+
+-------
+
+SolverMedia / Tecnosur
+

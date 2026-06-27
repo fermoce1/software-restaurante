@@ -1,0 +1,23 @@
+TERMINOS Y CONDICIONES DE USO - SANMY CONTA
+============================================
+
+1. LICENCIA
+   Sanmy Conta es software proporcionado para uso contable en Costa Rica.
+   Al instalar acepta estos terminos.
+
+2. USO
+   El software es para gestion contable de empresas cliente.
+   Usted es responsable de verificar calculos tributarios con un profesional.
+
+3. DATOS
+   La informacion se almacena localmente en su computadora.
+   Realice respaldos periodicos de la carpeta data.
+
+4. GARANTIA
+   Se proporciona "tal cual". No garantizamos resultados ante Hacienda
+   sin revision de un contador publico autorizado.
+
+5. SOPORTE
+   Contacto: SolverMedia / Tecnosur
+
+Al pulsar "Acepto" confirma haber leido estos terminos.

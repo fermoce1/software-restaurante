@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f766e">
+    <title>Sanmy Conta</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        html, body { height: 100%; height: 100dvh; overflow: hidden; background: #f0fdfa; }
+        .app { display: flex; flex-direction: column; height: 100%; }
+        .header {
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: white; padding: 10px 16px;
+            display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+        }
+        .header h1 { font-size: 18px; flex: 1; }
+        .header .tagline { font-size: 11px; opacity: 0.88; font-weight: normal; }
+        .header a, .header button {
+            background: rgba(255,255,255,0.15); color: white; border: none;
+            padding: 7px 12px; border-radius: 8px; font-weight: bold;
+            cursor: pointer; text-decoration: none; font-size: 12px;
+        }
+        .layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 260px 1fr; }
+        @media (max-width: 860px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .barra-emp-movil { display: flex; }
+        }
+        .barra-emp-movil {
+            display: none; gap: 8px; padding: 8px 12px; background: white;
+            border-bottom: 1px solid #cbd5e1; align-items: center; flex-shrink: 0;
+        }
+        .barra-emp-movil select { flex: 1; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+        .sidebar { background: white; border-right: 1px solid #cbd5e1; display: flex; flex-direction: column; min-height: 0; }
+        .sidebar-top { padding: 10px; border-bottom: 1px solid #e2e8f0; }
+        .sidebar-top input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 8px; }
+        .btn { border: none; border-radius: 8px; padding: 9px 14px; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .btn-teal { background: #0f766e; color: white; width: 100%; }
+        .lista-emp { flex: 1; overflow-y: auto; padding: 8px; }
+        .emp-item {
+            padding: 10px; border: 1px solid #e2e8f0; border-radius: 10px;
+            margin-bottom: 6px; cursor: pointer; background: #fafafa;
+            user-select: none;
+        }
+        .emp-item:active { transform: scale(0.98); }
+        .emp-item.activa { border-color: #14b8a6; background: #ecfdf5; box-shadow: 0 0 0 2px #99f6e4; }
+        .emp-item h3 { font-size: 14px; color: #134e4a; }
+        .emp-item p { font-size: 11px; color: #64748b; margin-top: 3px; }
+        .main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+        .vacio {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; color: #64748b; padding: 24px; text-align: center; gap: 10px;
+        }
+        .modulos {
+            display: flex; gap: 6px; padding: 10px 12px 0; background: white;
+            border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; flex-shrink: 0;
+        }
+        .mod-btn {
+            border: none; background: #f1f5f9; color: #475569; font-weight: bold;
+            padding: 10px 14px; border-radius: 10px 10px 0 0; cursor: pointer; font-size: 13px;
+        }
+        .mod-btn.activo { background: #0f766e; color: white; }
+        .mod-btn.ventas.activo { background: #2563eb; }
+        .mod-btn.compras.activo { background: #ca8a04; color: #422006; }
+        .mod-btn.gastos.activo { background: #9333ea; color: white; }
+        .mod-btn.apertura.activo { background: #dc2626; color: white; }
+        .contenido { flex: 1; overflow-y: auto; padding: 14px; }
+        .ayuda {
+            background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;
+            padding: 12px 14px; font-size: 13px; color: #92400e; margin-bottom: 14px; line-height: 1.45;
+        }
+        .ayuda strong { color: #78350f; }
+        .panel-form {
+            background: white; border-radius: 12px; border: 1px solid #e2e8f0;
+            padding: 14px; margin-bottom: 14px;
+        }
+        .panel-form h2 { font-size: 16px; color: #134e4a; margin-bottom: 10px; }
+        .grid-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+        .grid-form label { font-size: 11px; font-weight: bold; color: #64748b; display: block; margin-bottom: 4px; }
+        .grid-form input, .grid-form select {
+            width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;
+        }
+        .grid-form .ancho2 { grid-column: span 2; }
+        .iva-preview {
+            grid-column: 1 / -1; background: #ecfdf5; border-radius: 8px; padding: 10px;
+            font-size: 14px; color: #134e4a; font-weight: bold;
+        }
+        .acciones-form { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-guardar { background: #0f766e; color: white; }
+        .btn-guardar.ventas { background: #2563eb; }
+        .btn-guardar.compras { background: #ca8a04; color: #422006; }
+        .btn-guardar.gastos { background: #9333ea; }
+        .btn-guardar.apertura { background: #dc2626; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; font-size: 13px; }
+        th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f0fdfa; color: #134e4a; font-size: 11px; }
+        .num { text-align: right; font-variant-numeric: tabular-nums; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .card {
+            background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px;
+        }
+        .card .lbl { font-size: 11px; color: #64748b; font-weight: bold; text-transform: uppercase; }
+        .card .val { font-size: 22px; color: #0f766e; font-weight: bold; margin-top: 4px; }
+        .card .val.neg { color: #dc2626; }
+        .card .val.pos { color: #15803d; }
+        .seccion { background: white; border-radius: 12px; border: 1px solid #e2e8f0; padding: 14px; margin-bottom: 14px; }
+        .seccion h3 { font-size: 15px; color: #134e4a; margin-bottom: 10px; }
+        .toast {
+            position: fixed; bottom: 16px; right: 16px; background: #134e4a; color: white;
+            padding: 12px 16px; border-radius: 10px; z-index: 99; opacity: 0; transition: opacity 0.25s;
+        }
+        .toast.on { opacity: 1; }
+        .modal-bg {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none;
+            align-items: center; justify-content: center; z-index: 50; padding: 16px;
+        }
+        .modal-bg.on { display: flex; }
+        .modal { background: white; border-radius: 14px; padding: 20px; width: min(480px, 100%); max-height: 90vh; overflow-y: auto; }
+        .modal h3 { margin-bottom: 12px; color: #134e4a; }
+        .modal label { font-size: 12px; font-weight: bold; color: #475569; display: block; margin: 8px 0 4px; }
+        .modal input, .modal select { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; }
+        .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+        .periodo-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+        .periodo-bar select { padding: 7px 10px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        .stats-bar {
+            display: flex; gap: 12px; padding: 10px 18px;
+            background: white; border-bottom: 1px solid #cbd5e1; flex-shrink: 0; flex-wrap: wrap;
+        }
+        .stat {
+            background: #f0fdfa; border: 1px solid #99f6e4;
+            border-radius: 10px; padding: 8px 14px; font-size: 13px;
+        }
+        .stat strong { display: block; font-size: 20px; color: #0f766e; }
+        .sidebar-top input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 8px; }
+        .btn-primario { width: 100%; padding: 10px; border: none; border-radius: 8px; background: #0f766e; color: white; font-weight: bold; cursor: pointer; }
+        .btn-primario:hover { background: #0d9488; }
+        .detalle-vacio {
+            flex: 1; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; color: #94a3b8; font-size: 16px; gap: 8px;
+        }
+        .banner-offline {
+            display: none; background: #fef2f2; color: #991b1b; border-bottom: 1px solid #fecaca;
+            padding: 10px 16px; font-size: 13px; text-align: center; flex-shrink: 0;
+        }
+        .banner-offline button {
+            margin-left: 8px; border: none; background: #dc2626; color: white;
+            padding: 6px 12px; border-radius: 8px; font-weight: bold; cursor: pointer;
+        }
+        .link-btn {
+            background: rgba(255,255,255,0.15); color: white; border: none;
+            padding: 7px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px;
+        }
+        tr.clickable { cursor: pointer; }
+        tr.clickable:hover { background: #f0fdfa; }
+    </style>
+</head>
+<body>
+<div class="app">
+    <header class="header">
+        <div style="flex:1">
+            <h1>📊 SANMY CONTA</h1>
+            <div class="tagline">Sistema contable para contadores — Costa Rica</div>
+        </div>
+        <span id="empresa-activa-nombre" style="font-size:12px;opacity:0.9"></span>
+        <span id="badge-srv" style="font-size:11px;opacity:0.85">…</span>
+        <button type="button" class="link-btn" onclick="hacerBackup()" title="Copia de seguridad">💾 Respaldo</button>
+        <a href="/abrir.html">← Inicio</a>
+    </header>
+    <div class="banner-offline" id="banner-offline">
+        Sin conexión al servidor. Use el icono <strong>Sanmy Conta</strong> del escritorio o ejecute ABRIR-CONTA.bat
+        <button type="button" onclick="reconectar()">Reintentar</button>
+    </div>
+    <div class="stats-bar">
+        <div class="stat"><strong id="stat-empresas">—</strong> Empresas</div>
+        <div class="stat"><strong id="stat-movimientos">—</strong> Movimientos este mes</div>
+    </div>
+    <div class="barra-emp-movil" id="barra-emp-movil">
+        <select id="sel-emp-movil" onchange="seleccionarEmpresaDesdeSelect(this.value)">
+            <option value="">— Seleccione empresa —</option>
+        </select>
+        <button type="button" class="btn btn-primario" style="width:auto;padding:9px 12px" onclick="abrirModalEmpresa()">+ Nueva</button>
+    </div>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <input type="search" id="buscar-emp" placeholder="Buscar empresa…">
+                <button type="button" class="btn btn-primario" onclick="abrirModalEmpresa()">+ Nueva empresa</button>
+            </div>
+            <div class="lista-emp" id="lista-emp"></div>
+        </aside>
+        <main class="main" id="main">
+            <div class="detalle-vacio" id="pantalla-vacia">
+                <span style="font-size:48px">📋</span>
+                <p>Seleccione una empresa o cree una nueva</p>
+            </div>
+            <div id="pantalla-trabajo" style="display:none;flex:1;min-height:0;flex-direction:column;overflow:hidden;">
+                <nav class="modulos" id="modulos-nav">
+                    <button type="button" class="mod-btn activo" data-mod="inicio" onclick="irModulo('inicio')">🏠 Inicio</button>
+                    <button type="button" class="mod-btn ventas" data-mod="venta" onclick="irModulo('venta')">💰 Ventas</button>
+                    <button type="button" class="mod-btn compras" data-mod="compra" onclick="irModulo('compra')">🛒 Compras</button>
+                    <button type="button" class="mod-btn gastos" data-mod="gasto" onclick="irModulo('gasto')">💸 Gastos</button>
+                    <button type="button" class="mod-btn apertura" data-mod="apertura" onclick="irModulo('apertura')">📂 Apertura</button>
+                    <button type="button" class="mod-btn" data-mod="iva" onclick="irModulo('iva')">📋 IVA / Resumen</button>
+                    <button type="button" class="mod-btn" data-mod="asientos" onclick="irModulo('asientos')">📝 Asientos</button>
+                    <button type="button" class="mod-btn" data-mod="balance" onclick="irModulo('balance')">⚖️ Balance</button>
+                </nav>
+                <div class="contenido" id="contenido-mod"></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="modal-bg" id="modal-asiento">
+    <div class="modal" style="width:min(640px,100%)">
+        <h3 id="ma-titulo">Asiento contable</h3>
+        <div id="ma-cuerpo"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn" onclick="cerrarModalAsiento()">Cerrar</button>
+        </div>
+    </div>
+</div>
+<div class="modal-bg" id="modal-emp">
+    <div class="modal">
+        <h3>Nueva empresa cliente</h3>
+        <label>Nombre / razón social *</label>
+        <input id="ne-nombre">
+        <label>Cédula jurídica</label>
+        <input id="ne-cedula" placeholder="3-101-123456">
+        <label>Régimen</label>
+        <select id="ne-regimen"><option value="tradicional">Tradicional</option><option value="simplificado">Simplificado</option></select>
+        <div class="modal-actions">
+            <button type="button" class="btn" onclick="cerrarModalEmp()">Cancelar</button>
+            <button type="button" class="btn btn-guardar" onclick="guardarEmpresa()">Crear</button>
+        </div>
+    </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="modal-import">
+    <div class="modal">
+        <h3>Importar desde Excel</h3>
+        <p style="font-size:13px;color:#64748b;margin-bottom:12px;line-height:1.5">
+            Descargue la plantilla, llene ventas/compras/gastos y suba el archivo .xlsx o .csv.
+            Se genera la contabilidad automáticamente.
+        </p>
+        <button type="button" class="btn btn-guardar" style="width:100%;margin-bottom:10px" onclick="descargarPlantillaImportacion()">⬇ Descargar plantilla Excel</button>
+        <label style="font-size:12px;font-weight:bold;color:#475569">Archivo Excel o CSV</label>
+        <input type="file" id="archivo-import" accept=".xlsx,.xls,.csv" style="width:100%;margin:8px 0 12px">
+        <div id="import-preview" style="font-size:12px;color:#64748b;margin-bottom:10px"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn" onclick="cerrarModalImport()">Cancelar</button>
+            <button type="button" class="btn btn-guardar" onclick="ejecutarImportacion()">Importar</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="conta-api.js"></script>
+<script>
+var empresas = [];
+var empresaId = null;
+var empresa = null;
+var modulo = 'inicio';
+var periodo = { anio: new Date().getFullYear(), mes: new Date().getMonth() + 1 };
+
+function fmt(n) {
+    return '₡' + (Number(n) || 0).toLocaleString('es-CR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    setTimeout(function () { t.classList.remove('on'); }, 2800);
+}
+
+function mesesOpts(sel) {
+    var n = ['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    var h = '';
+    for (var m = 1; m <= 12; m++) h += '<option value="' + m + '"' + (m === sel ? ' selected' : '') + '>' + n[m] + '</option>';
+    return h;
+}
+function aniosOpts(sel) {
+    var h = '', y = new Date().getFullYear();
+    for (var i = y; i >= y - 4; i--) h += '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + i + '</option>';
+    return h;
+}
+function barraPeriodo() {
+    return '<div class="periodo-bar"><label>Periodo:</label>' +
+        '<select id="sel-anio" onchange="cambiarPeriodo()">' + aniosOpts(periodo.anio) + '</select>' +
+        '<select id="sel-mes" onchange="cambiarPeriodo()">' + mesesOpts(periodo.mes) + '</select></div>';
+}
+function cambiarPeriodo() {
+    periodo.anio = parseInt(document.getElementById('sel-anio').value, 10);
+    periodo.mes = parseInt(document.getElementById('sel-mes').value, 10);
+    renderModulo();
+}
+
+function abrirModalEmpresa() {
+    document.getElementById('ne-nombre').value = '';
+    document.getElementById('ne-cedula').value = '';
+    document.getElementById('modal-emp').classList.add('on');
+}
+function cerrarModalEmp() { document.getElementById('modal-emp').classList.remove('on'); }
+
+async function guardarEmpresa() {
+    var nombre = document.getElementById('ne-nombre').value.trim();
+    if (!nombre) { toast('Indique el nombre'); return; }
+    try {
+        var r = await ContaAPI.crearEmpresa({
+            nombre: nombre,
+            cedula_juridica: document.getElementById('ne-cedula').value.trim(),
+            regimen: document.getElementById('ne-regimen').value
+        });
+        cerrarModalEmp();
+        toast('Empresa creada — empiece por Apertura o Ventas');
+        await cargarEmpresas();
+        if (r.empresa) seleccionarEmpresa(r.empresa.id);
+    } catch (e) { toast(e.message); }
+}
+
+async function cargarEmpresas() {
+    try {
+        var d = await ContaAPI.getEmpresas();
+        empresas = d.filas || [];
+        var res = await ContaAPI.getResumen().catch(function () { return {}; });
+        document.getElementById('stat-empresas').textContent = res.empresas != null ? res.empresas : empresas.length;
+        document.getElementById('stat-movimientos').textContent = res.operaciones_mes != null ? res.operaciones_mes : '—';
+        renderListaEmp();
+    } catch (e) {
+        document.getElementById('lista-emp').innerHTML = '<p style="padding:10px;color:#94a3b8;font-size:12px">Sin conexión — use el icono del escritorio</p>';
+    }
+}
+
+function renderListaEmp() {
+    var q = (document.getElementById('buscar-emp').value || '').toLowerCase();
+    var filtradas = empresas.filter(function (e) {
+        return !q || (e.nombre || '').toLowerCase().indexOf(q) >= 0;
+    });
+    var html = filtradas.map(function (e) {
+        var act = empresaId == e.id ? ' activa' : '';
+        return '<div class="emp-item' + act + '" data-id="' + e.id + '" role="button" tabindex="0">' +
+            '<h3>' + esc(e.nombre) + '</h3><p>' + (e.num_movimientos || 0) + ' movimientos</p></div>';
+    }).join('');
+    document.getElementById('lista-emp').innerHTML = html || '<p style="padding:10px;color:#94a3b8;font-size:12px">Sin empresas — pulse + Nueva empresa</p>';
+
+    var sel = document.getElementById('sel-emp-movil');
+    if (sel) {
+        var opts = '<option value="">— Seleccione empresa —</option>' +
+            empresas.map(function (e) {
+                return '<option value="' + e.id + '"' + (empresaId == e.id ? ' selected' : '') + '>' + esc(e.nombre) + '</option>';
+            }).join('');
+        sel.innerHTML = opts;
+    }
+}
+
+function seleccionarEmpresaDesdeSelect(val) {
+    if (!val) { deseleccionarEmpresa(); return; }
+    seleccionarEmpresa(parseInt(val, 10));
+}
+
+async function seleccionarEmpresa(id) {
+    try {
+        empresaId = id;
+        var d = await ContaAPI.getEmpresa(id);
+        if (!d || !d.empresa) { toast('Empresa no encontrada'); return; }
+        empresa = d.empresa;
+        document.getElementById('pantalla-vacia').style.display = 'none';
+        var pantalla = document.getElementById('pantalla-trabajo');
+        pantalla.style.display = 'flex';
+        document.getElementById('empresa-activa-nombre').textContent = empresa.nombre;
+        renderListaEmp();
+        await irModulo('inicio');
+    } catch (e) {
+        toast(e.message || 'Error al abrir la empresa');
+        empresaId = null;
+        empresa = null;
+    }
+}
+
+function deseleccionarEmpresa() {
+    empresaId = null;
+    empresa = null;
+    document.getElementById('pantalla-vacia').style.display = 'flex';
+    document.getElementById('pantalla-trabajo').style.display = 'none';
+    document.getElementById('empresa-activa-nombre').textContent = '';
+    renderListaEmp();
+}
+
+function irModulo(mod) {
+    modulo = mod;
+    document.querySelectorAll('.mod-btn').forEach(function (b) {
+        b.classList.toggle('activo', b.getAttribute('data-mod') === mod);
+    });
+    return renderModulo();
+}
+
+async function renderModulo() {
+    if (!empresaId) return;
+    var el = document.getElementById('contenido-mod');
+    try {
+        if (modulo === 'inicio') await renderInicio(el);
+        else if (modulo === 'apertura') renderApertura(el);
+        else if (modulo === 'iva') await renderIva(el);
+        else if (modulo === 'asientos') await renderAsientos(el);
+        else if (modulo === 'balance') await renderBalance(el);
+        else await renderOperacion(el, modulo);
+    } catch (e) {
+        el.innerHTML = '<p style="color:#dc2626;padding:12px">Error: ' + esc(e.message) + '</p>';
+    }
+}
+
+async function renderInicio(el) {
+    el.innerHTML = '<p>Cargando…</p>';
+    var r = await ContaAPI.getResumenEmpresa(empresaId, periodo);
+    el.innerHTML = barraPeriodo() +
+        '<div class="cards">' +
+        '<div class="card"><div class="lbl">Ventas del mes</div><div class="val">' + fmt(r.ventas.gravadas + r.ventas.exentas) + '</div></div>' +
+        '<div class="card"><div class="lbl">Compras + gastos</div><div class="val">' + fmt(r.compras.total + r.gastos.total) + '</div></div>' +
+        '<div class="card"><div class="lbl">IVA a pagar</div><div class="val' + (r.d104.iva_neto_a_pagar > 0 ? ' neg' : '') + '">' + fmt(r.d104.iva_neto_a_pagar) + '</div></div>' +
+        '<div class="card"><div class="lbl">Utilidad estimada</div><div class="val' + (r.resultados.utilidad_estimada >= 0 ? ' pos' : ' neg') + '">' + fmt(r.resultados.utilidad_estimada) + '</div></div>' +
+        '<div class="card"><div class="lbl">Caja</div><div class="val">' + fmt(r.situacion.caja) + '</div></div>' +
+        '<div class="card"><div class="lbl">Bancos</div><div class="val">' + fmt(r.situacion.bancos) + '</div></div>' +
+        '</div>' +
+        '<div class="seccion"><h3>Guía rápida</h3>' +
+        '<ol style="margin-left:18px;line-height:1.8;font-size:14px;color:#475569">' +
+        '<li><strong>Apertura</strong> — saldos iniciales de caja, bancos y capital</li>' +
+        '<li><strong>Ventas</strong> — exentas y gravadas (IVA 13% automático)</li>' +
+        '<li><strong>Compras</strong> y <strong>Gastos</strong> — el crédito fiscal se calcula solo</li>' +
+        '<li><strong>IVA / Resumen</strong> — resumen tributario del mes</li></ol></div>';
+}
+
+function ayudaOperacion(tipo) {
+    var t = {
+        venta: 'Digite lo vendido en <strong>Exento</strong> y/o <strong>Gravado</strong>. El IVA 13% y la contabilidad se generan solos.',
+        compra: 'Registre compras de mercadería o insumos. Gravado genera crédito fiscal automático.',
+        gasto: 'Honorarios, alquiler, servicios, etc. Elija categoría y montos exento/gravado.'
+    };
+    return '<div class="ayuda">' + (t[tipo] || '') + ' Presione <strong>Guardar</strong> al terminar.</div>';
+}
+
+function formOperacion(tipo, titulo, cls) {
+    var hoy = new Date().toISOString().slice(0, 10);
+    var cat = tipo === 'gasto' ? '<div><label>Categoría</label><select id="op-categoria">' +
+        '<option value="servicios">Servicios / honorarios</option><option value="alquiler">Alquiler</option>' +
+        '<option value="salarios">Salarios</option><option value="combustible">Combustible</option>' +
+        '<option value="otros">Otros</option></select></div>' : '';
+    return barraPeriodo() + ayudaOperacion(tipo) +
+        '<div class="panel-form"><h2>' + titulo + '</h2>' +
+        '<div class="grid-form">' +
+        '<div><label>Fecha</label><input type="date" id="op-fecha" value="' + hoy + '"></div>' +
+        '<div class="ancho2"><label>Detalle (ej. factura, cliente)</label><input id="op-detalle" placeholder="Descripción corta"></div>' +
+        '<div><label>Nombre</label><input id="op-nombre" placeholder="Cliente o proveedor"></div>' +
+        '<div><label>Cédula</label><input id="op-cedula" placeholder="Opcional"></div>' +
+        cat +
+        '<div><label>Monto EXENTO (sin IVA)</label><input type="number" id="op-exento" min="0" step="1" value="0" oninput="previewIva()"></div>' +
+        '<div><label>Monto GRAVADO (sin IVA)</label><input type="number" id="op-gravado" min="0" step="1" value="0" oninput="previewIva()"></div>' +
+        '<div><label>Forma de pago</label><select id="op-forma"><option value="contado">Contado</option><option value="credito">Crédito</option></select></div>' +
+        '<div><label>Pagar con</label><select id="op-medio"><option value="caja">Caja</option><option value="banco">Banco</option></select></div>' +
+        '<div class="iva-preview" id="op-preview">IVA 13%: ₡0 — Total: ₡0</div>' +
+        '</div>' +
+        '<div class="acciones-form"><button type="button" class="btn btn-guardar ' + cls + '" onclick="guardarOperacion(\'' + tipo + '\')">✓ Guardar</button></div></div>' +
+        '<div id="tabla-ops"></div>';
+}
+
+function previewIva() {
+    var ex = Number(document.getElementById('op-exento').value) || 0;
+    var gr = Number(document.getElementById('op-gravado').value) || 0;
+    var iva = Math.round(gr * ContaAPI.TARIFA_IVA);
+    var tot = ex + gr + iva;
+    var el = document.getElementById('op-preview');
+    if (el) el.textContent = 'IVA 13%: ' + fmt(iva) + ' — Total: ' + fmt(tot);
+}
+
+async function renderOperacion(el, tipo) {
+    var cfg = {
+        venta: { titulo: '💰 Registrar venta / ingreso', cls: 'ventas' },
+        compra: { titulo: '🛒 Registrar compra', cls: 'compras' },
+        gasto: { titulo: '💸 Registrar gasto', cls: 'gastos' }
+    };
+    var c = cfg[tipo];
+    el.innerHTML = formOperacion(tipo, c.titulo, c.cls);
+    previewIva();
+    var ops = await ContaAPI.getOperaciones(empresaId, { tipo: tipo, anio: periodo.anio, mes: periodo.mes });
+    var filas = ops.filas || [];
+    if (!filas.length) {
+        document.getElementById('tabla-ops').innerHTML = '<p style="color:#94a3b8;font-size:13px">Sin registros este mes.</p>';
+        return;
+    }
+    document.getElementById('tabla-ops').innerHTML =
+        '<table><thead><tr><th>Fecha</th><th>Detalle</th><th>Exento</th><th>Gravado</th><th>IVA</th><th class="num">Total</th></tr></thead><tbody>' +
+        filas.map(function (o) {
+            return '<tr><td>' + o.fecha + '</td><td>' + esc(o.detalle) + '</td><td class="num">' + fmt(o.monto_exento) +
+                '</td><td class="num">' + fmt(o.monto_gravado) + '</td><td class="num">' + fmt(o.monto_iva) +
+                '</td><td class="num"><strong>' + fmt(o.total) + '</strong></td></tr>';
+        }).join('') + '</tbody></table>';
+}
+
+async function guardarOperacion(tipo) {
+    try {
+        await ContaAPI.guardarOperacion(empresaId, {
+            tipo: tipo,
+            fecha: document.getElementById('op-fecha').value,
+            detalle: document.getElementById('op-detalle').value.trim(),
+            nombre_tercero: document.getElementById('op-nombre').value.trim(),
+            cedula_tercero: document.getElementById('op-cedula').value.trim(),
+            monto_exento: document.getElementById('op-exento').value,
+            monto_gravado: document.getElementById('op-gravado').value,
+            forma_pago: document.getElementById('op-forma').value,
+            medio_pago: document.getElementById('op-medio').value,
+            categoria: document.getElementById('op-categoria') ? document.getElementById('op-categoria').value : null
+        });
+        toast('Guardado — contabilidad generada automáticamente');
+        await cargarEmpresas();
+        renderModulo();
+    } catch (e) { toast(e.message); }
+}
+
+function renderApertura(el) {
+    var hoy = new Date().toISOString().slice(0, 10);
+    el.innerHTML =
+        '<div class="ayuda"><strong>Asiento de apertura:</strong> digite saldos iniciales. ' +
+        'Debe cuadrar: <strong>Caja + Bancos + Por cobrar = Capital + Por pagar</strong>.</div>' +
+        '<div class="panel-form"><h2>📂 Apertura del ejercicio</h2>' +
+        '<div class="grid-form">' +
+        '<div><label>Fecha</label><input type="date" id="ap-fecha" value="' + hoy + '"></div>' +
+        '<div><label>Caja inicial</label><input type="number" id="ap-caja" min="0" step="1" value="0"></div>' +
+        '<div><label>Bancos</label><input type="number" id="ap-bancos" min="0" step="1" value="0"></div>' +
+        '<div><label>Cuentas por cobrar</label><input type="number" id="ap-cxc" min="0" step="1" value="0"></div>' +
+        '<div><label>Capital social</label><input type="number" id="ap-capital" min="0" step="1" value="0"></div>' +
+        '<div><label>Cuentas por pagar</label><input type="number" id="ap-cxp" min="0" step="1" value="0"></div>' +
+        '</div>' +
+        '<div class="acciones-form"><button type="button" class="btn btn-guardar apertura" onclick="guardarApertura()">✓ Guardar apertura</button></div></div>';
+}
+
+async function guardarApertura() {
+    try {
+        await ContaAPI.guardarOperacion(empresaId, {
+            tipo: 'apertura',
+            fecha: document.getElementById('ap-fecha').value,
+            caja: document.getElementById('ap-caja').value,
+            bancos: document.getElementById('ap-bancos').value,
+            cuentas_por_cobrar: document.getElementById('ap-cxc').value,
+            capital: document.getElementById('ap-capital').value,
+            cuentas_por_pagar: document.getElementById('ap-cxp').value
+        });
+        toast('Apertura registrada');
+        irModulo('inicio');
+    } catch (e) { toast(e.message); }
+}
+
+async function renderIva(el) {
+    el.innerHTML = '<p>Cargando…</p>';
+    var r = await ContaAPI.getResumenEmpresa(empresaId, periodo);
+    el.innerHTML = barraPeriodo() +
+        '<div class="seccion"><h3>📋 Resumen IVA del mes</h3>' +
+        '<table><tbody>' +
+        '<tr><td>Ventas gravadas (netas)</td><td class="num">' + fmt(r.ventas.gravadas) + '</td></tr>' +
+        '<tr><td>Ventas exentas</td><td class="num">' + fmt(r.ventas.exentas) + '</td></tr>' +
+        '<tr><td><strong>IVA devengado (13%)</strong></td><td class="num"><strong>' + fmt(r.d104.iva_devengado) + '</strong></td></tr>' +
+        '<tr><td>Crédito fiscal (compras + gastos)</td><td class="num">' + fmt(r.d104.iva_credito_fiscal) + '</td></tr>' +
+        '<tr style="background:#ecfdf5"><td><strong>IVA neto a pagar</strong></td><td class="num"><strong>' + fmt(r.d104.iva_neto_a_pagar) + '</strong></td></tr>' +
+        '<tr><td>Saldo a favor</td><td class="num">' + fmt(r.d104.saldo_favor) + '</td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="seccion"><h3>Estado de resultados simple</h3>' +
+        '<table><tbody>' +
+        '<tr><td>Ingresos por ventas</td><td class="num">' + fmt(r.resultados.ingresos) + '</td></tr>' +
+        '<tr><td>Menos: Compras</td><td class="num">' + fmt(r.resultados.compras) + '</td></tr>' +
+        '<tr><td>Menos: Gastos</td><td class="num">' + fmt(r.resultados.gastos) + '</td></tr>' +
+        '<tr style="background:#f0fdf4"><td><strong>Utilidad del periodo</strong></td><td class="num"><strong>' + fmt(r.resultados.utilidad_estimada) + '</strong></td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="seccion"><h3>Exportar D-104 (ATV)</h3>' +
+        '<p style="font-size:13px;color:#64748b;margin-bottom:10px">Resumen para declaración IVA en ATV (atv.hacienda.go.cr). Verifique antes de presentar.</p>' +
+        '<div class="acciones-form">' +
+        '<button type="button" class="btn btn-guardar" onclick="exportarD104Resumen()">⬇ D-104 resumen (CSV)</button>' +
+        '<button type="button" class="btn btn-guardar" style="background:#2563eb" onclick="exportarD104Detalle()">⬇ Detalle operaciones (CSV)</button>' +
+        '<button type="button" class="btn btn-guardar" style="background:#9333ea" onclick="abrirModalImport()">⬆ Importar Excel</button>' +
+        '</div></div>' +
+        '<p style="font-size:12px;color:#64748b;margin-top:8px">Use Asientos y Balance para revisar la contabilidad generada.</p>';
+}
+
+function exportarCsv(nombre, filas, columnas) {
+    var sep = ';';
+    var lines = [columnas.map(function (c) { return c.label; }).join(sep)];
+    filas.forEach(function (f) {
+        lines.push(columnas.map(function (c) { return String(c.val(f)).replace(/;/g, ',').replace(/\n/g, ' '); }).join(sep));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+
+async function renderAsientos(el) {
+    el.innerHTML = '<p>Cargando…</p>';
+    var data = await ContaAPI.getAsientos(empresaId, periodo);
+    var filas = data.filas || [];
+    el.innerHTML = barraPeriodo() +
+        '<div class="seccion"><h3>📝 Asientos del periodo</h3>' +
+        '<p style="font-size:13px;color:#64748b;margin-bottom:10px">Contabilidad generada automáticamente al guardar ventas, compras y gastos.</p>' +
+        (filas.length ? '<button type="button" class="btn btn-guardar" style="width:auto;margin-bottom:10px" onclick="exportarAsientosCsv()">⬇ Exportar CSV</button>' : '') +
+        (filas.length ? '<table><thead><tr><th>#</th><th>Fecha</th><th>Concepto</th><th>Tipo</th><th class="num">Total</th></tr></thead><tbody>' +
+        filas.map(function (a) {
+            return '<tr class="clickable" onclick="verAsiento(' + a.id + ')"><td>' + a.numero + '</td><td>' + a.fecha +
+                '</td><td>' + esc(a.concepto) + '</td><td>' + esc(a.tipo) + '</td><td class="num">' + fmt(a.total) + '</td></tr>';
+        }).join('') + '</tbody></table>' : '<p style="color:#94a3b8">Sin asientos este mes.</p>') +
+        '</div>';
+    window._asientosExport = filas;
+}
+
+async function exportarAsientosCsv() {
+    exportarCsv('asientos-' + empresaId + '-' + periodo.anio + '-' + periodo.mes + '.csv', window._asientosExport || [], [
+        { label: 'Numero', val: function (a) { return a.numero; } },
+        { label: 'Fecha', val: function (a) { return a.fecha; } },
+        { label: 'Concepto', val: function (a) { return a.concepto; } },
+        { label: 'Tipo', val: function (a) { return a.tipo; } },
+        { label: 'Total', val: function (a) { return a.total; } }
+    ]);
+}
+
+async function verAsiento(id) {
+    var d = await ContaAPI.getAsiento(empresaId, id);
+    document.getElementById('ma-titulo').textContent = 'Asiento #' + d.asiento.numero + ' — ' + d.asiento.fecha;
+    var totalDebe = 0, totalHaber = 0;
+    var rows = (d.lineas || []).map(function (l) {
+        totalDebe += Number(l.debe) || 0;
+        totalHaber += Number(l.haber) || 0;
+        return '<tr><td>' + esc(l.cuenta_codigo) + '</td><td>' + esc(l.cuenta_nombre) + '</td><td class="num">' +
+            fmt(l.debe) + '</td><td class="num">' + fmt(l.haber) + '</td><td>' + esc(l.detalle) + '</td></tr>';
+    }).join('');
+    document.getElementById('ma-cuerpo').innerHTML =
+        '<p style="margin-bottom:8px;color:#475569">' + esc(d.asiento.concepto) + '</p>' +
+        '<table><thead><tr><th>Código</th><th>Cuenta</th><th class="num">Debe</th><th class="num">Haber</th><th>Detalle</th></tr></thead><tbody>' +
+        rows + '<tr style="font-weight:bold;background:#f0fdfa"><td colspan="2">Totales</td><td class="num">' + fmt(totalDebe) +
+        '</td><td class="num">' + fmt(totalHaber) + '</td><td></td></tr></tbody></table>';
+    document.getElementById('modal-asiento').classList.add('on');
+}
+
+function cerrarModalAsiento() { document.getElementById('modal-asiento').classList.remove('on'); }
+
+async function renderBalance(el) {
+    el.innerHTML = '<p>Cargando…</p>';
+    var hasta = periodo.anio + '-' + String(periodo.mes).padStart(2, '0') + '-31';
+    var b = await ContaAPI.getBalance(empresaId, { hasta: hasta });
+    var filas = b.filas || [];
+    el.innerHTML = barraPeriodo() +
+        '<div class="seccion"><h3>⚖️ Balance de comprobación</h3>' +
+        '<p style="font-size:13px;color:#64748b;margin-bottom:10px">Al ' + esc(b.hasta) + '</p>' +
+        (filas.length ? '<table><thead><tr><th>Código</th><th>Cuenta</th><th class="num">Debe</th><th class="num">Haber</th><th class="num">Saldo</th></tr></thead><tbody>' +
+        filas.map(function (f) {
+            var debe = f.saldo > 0 ? f.saldo : 0;
+            var haber = f.saldo < 0 ? -f.saldo : 0;
+            return '<tr><td>' + esc(f.codigo) + '</td><td>' + esc(f.nombre) + '</td><td class="num">' + fmt(debe) +
+                '</td><td class="num">' + fmt(haber) + '</td><td class="num"><strong>' + fmt(f.saldo) + '</strong></td></tr>';
+        }).join('') + '</tbody></table>' : '<p style="color:#94a3b8">Sin movimientos en cuentas.</p>') +
+        '</div>';
+}
+
+async function hacerBackup() {
+    try {
+        var r = await ContaAPI.crearBackup();
+        toast('Respaldo creado: ' + r.filename);
+        window.open(ContaAPI.urlDescargaBackup(r.filename), '_blank');
+    } catch (e) { toast(e.message); }
+}
+
+function actualizarEstadoServidor(ok) {
+    document.getElementById('badge-srv').textContent = ok ? '● Conectado' : '● Sin servidor';
+    document.getElementById('banner-offline').style.display = ok ? 'none' : 'block';
+}
+
+async function reconectar() {
+    var ok = await ContaAPI.checkHealth();
+    actualizarEstadoServidor(ok);
+    if (ok) {
+        toast('Servidor conectado');
+        await cargarEmpresas();
+        if (empresaId) renderModulo();
+    }
+}
+
+function exportarD104Resumen() {
+    if (!empresaId) return;
+    window.open(ContaAPI.urlD104(empresaId, periodo, 'csv'), '_blank');
+    toast('Descargando D-104 resumen');
+}
+
+function exportarD104Detalle() {
+    if (!empresaId) return;
+    window.open(ContaAPI.urlD104(empresaId, periodo, 'detalle'), '_blank');
+    toast('Descargando detalle D-104');
+}
+
+function abrirModalImport() {
+    document.getElementById('archivo-import').value = '';
+    document.getElementById('import-preview').textContent = '';
+    document.getElementById('modal-import').classList.add('on');
+}
+
+function cerrarModalImport() {
+    document.getElementById('modal-import').classList.remove('on');
+}
+
+function descargarPlantillaImportacion() {
+    if (typeof XLSX === 'undefined') {
+        toast('Espere a que cargue la libreria Excel');
+        return;
+    }
+    var ws = XLSX.utils.aoa_to_sheet([
+        ['tipo', 'fecha', 'detalle', 'nombre_tercero', 'cedula_tercero', 'monto_exento', 'monto_gravado', 'forma_pago', 'medio_pago', 'categoria'],
+        ['venta', '2026-06-01', 'Factura 001', 'Cliente SA', '3101123456', 0, 100000, 'contado', 'caja', ''],
+        ['compra', '2026-06-02', 'Compra insumos', 'Proveedor CR', '3102654321', 0, 50000, 'credito', 'banco', ''],
+        ['gasto', '2026-06-03', 'Honorarios', 'Contador XYZ', '', 0, 20000, 'contado', 'caja', 'servicios']
+    ]);
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Importar');
+    XLSX.writeFile(wb, 'Sanmy-Conta-Plantilla-Importar.xlsx');
+}
+
+function normalizarFilaImport(row) {
+    var map = {};
+    Object.keys(row).forEach(function (k) {
+        map[String(k).toLowerCase().trim().replace(/\s+/g, '_')] = row[k];
+    });
+    return {
+        tipo: map.tipo || map.type,
+        fecha: String(map.fecha || map.date || '').slice(0, 10),
+        detalle: map.detalle || map.descripcion || map.description || '',
+        nombre_tercero: map.nombre_tercero || map.nombre || map.cliente || map.proveedor || '',
+        cedula_tercero: map.cedula_tercero || map.cedula || '',
+        monto_exento: Number(map.monto_exento || map.exento || 0),
+        monto_gravado: Number(map.monto_gravado || map.gravado || 0),
+        forma_pago: map.forma_pago || 'contado',
+        medio_pago: map.medio_pago || 'caja',
+        categoria: map.categoria || 'otros'
+    };
+}
+
+function leerFilasArchivo(file) {
+    return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            try {
+                var name = (file.name || '').toLowerCase();
+                var filas = [];
+                if (name.endsWith('.csv')) {
+                    var text = String(e.target.result);
+                    var lines = text.replace(/^\ufeff/, '').split(/\r?\n/).filter(function (l) { return l.trim(); });
+                    if (!lines.length) return resolve([]);
+                    var sep = lines[0].indexOf(';') >= 0 ? ';' : ',';
+                    var headers = lines[0].split(sep).map(function (h) { return h.trim(); });
+                    for (var i = 1; i < lines.length; i++) {
+                        var vals = lines[i].split(sep);
+                        var row = {};
+                        headers.forEach(function (h, j) { row[h] = vals[j]; });
+                        filas.push(normalizarFilaImport(row));
+                    }
+                } else {
+                    if (typeof XLSX === 'undefined') throw new Error('Libreria Excel no cargada');
+                    var wb = XLSX.read(e.target.result, { type: 'array' });
+                    var sheet = wb.Sheets[wb.SheetNames[0]];
+                    var rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+                    filas = rows.map(normalizarFilaImport);
+                }
+                resolve(filas.filter(function (f) { return f.tipo && f.fecha; }));
+            } catch (err) {
+                reject(err);
+            }
+        };
+        reader.onerror = reject;
+        if ((file.name || '').toLowerCase().endsWith('.csv')) reader.readAsText(file, 'UTF-8');
+        else reader.readAsArrayBuffer(file);
+    });
+}
+
+async function ejecutarImportacion() {
+    var input = document.getElementById('archivo-import');
+    if (!input.files || !input.files[0]) {
+        toast('Seleccione un archivo');
+        return;
+    }
+    try {
+        var filas = await leerFilasArchivo(input.files[0]);
+        if (!filas.length) {
+            toast('No hay filas validas en el archivo');
+            return;
+        }
+        document.getElementById('import-preview').textContent = 'Importando ' + filas.length + ' filas…';
+        var r = await ContaAPI.importarOperaciones(empresaId, filas);
+        cerrarModalImport();
+        var msg = 'Importadas: ' + r.importadas;
+        if (r.errores && r.errores.length) msg += ' — Errores: ' + r.errores.length;
+        toast(msg);
+        await cargarEmpresas();
+        renderModulo();
+    } catch (e) {
+        toast(e.message);
+    }
+}
+
+document.getElementById('buscar-emp').addEventListener('input', renderListaEmp);
+
+document.getElementById('lista-emp').addEventListener('click', function (ev) {
+    var item = ev.target.closest('.emp-item');
+    if (!item) return;
+    var id = item.getAttribute('data-id');
+    if (id) seleccionarEmpresa(parseInt(id, 10));
+});
+
+document.getElementById('lista-emp').addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var item = ev.target.closest('.emp-item');
+    if (!item) return;
+    ev.preventDefault();
+    var id = item.getAttribute('data-id');
+    if (id) seleccionarEmpresa(parseInt(id, 10));
+});
+
+async function init() {
+    try {
+        var ok = await ContaAPI.checkHealth();
+        actualizarEstadoServidor(ok);
+    } catch (e) {
+        actualizarEstadoServidor(false);
+    }
+    await cargarEmpresas();
+    setInterval(async function () {
+        try {
+            actualizarEstadoServidor(await ContaAPI.checkHealth());
+        } catch (e) {
+            actualizarEstadoServidor(false);
+        }
+    }, 5000);
+}
+init();
+</script>
+</body>
+</html>

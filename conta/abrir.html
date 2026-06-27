@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Abrir Sanmy Conta</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        html, body {
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background: linear-gradient(145deg, #0f766e 0%, #14b8a6 45%, #2dd4bf 100%);
+            color: white;
+        }
+        .pantalla {
+            min-height: 100%;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+        }
+        .logo { font-size: clamp(56px, 14vw, 88px); margin-bottom: 12px; }
+        h1 {
+            font-size: clamp(28px, 7vw, 44px);
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+        .sub {
+            font-size: clamp(14px, 3.5vw, 18px);
+            opacity: 0.92;
+            margin-bottom: 28px;
+        }
+        .estado {
+            font-size: 14px;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 16px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+        }
+        .estado.ok { background: rgba(34, 197, 94, 0.25); }
+        .estado.error { background: rgba(239, 68, 68, 0.3); }
+        .btn-aceptar {
+            width: min(360px, 100%);
+            border: none;
+            border-radius: 16px;
+            padding: 22px 28px;
+            font-size: clamp(20px, 5vw, 26px);
+            font-weight: bold;
+            color: #134e4a;
+            background: white;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-aceptar:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(0,0,0,0.28); }
+        .btn-aceptar:active { transform: translateY(0); }
+        .btn-aceptar:disabled {
+            opacity: 0.55;
+            cursor: wait;
+            transform: none;
+        }
+        .ayuda {
+            margin-top: 18px;
+            max-width: 420px;
+            font-size: 13px;
+            line-height: 1.5;
+            opacity: 0.88;
+        }
+    </style>
+</head>
+<body>
+    <div class="pantalla">
+        <div class="logo">📊</div>
+        <h1>SANMY CONTA</h1>
+        <p class="sub">Sistema contable para contadores — Costa Rica</p>
+        <div id="estado-api" class="estado">Comprobando servidor…</div>
+        <button type="button" id="btn-aceptar" class="btn-aceptar" onclick="entrarConta()" disabled>
+            ✅ Aceptar — Abrir Sanmy Conta
+        </button>
+        <p class="ayuda" id="texto-ayuda">Pulse Aceptar para entrar al módulo contable.</p>
+    </div>
+    <script src="conta-api.js"></script>
+    <script>
+        var servidorListo = false;
+
+        async function comprobarServidor() {
+            var badge = document.getElementById('estado-api');
+            var btn = document.getElementById('btn-aceptar');
+            var ayuda = document.getElementById('texto-ayuda');
+            var ok = false;
+            try {
+                ok = await ContaAPI.checkHealth();
+            } catch (e) {
+                ok = false;
+            }
+            servidorListo = ok;
+            if (ok) {
+                badge.textContent = '● Servidor listo';
+                badge.className = 'estado ok';
+                btn.disabled = false;
+                btn.textContent = '✅ Aceptar — Abrir Sanmy Conta';
+                ayuda.textContent = 'Pulse Aceptar para abrir Sanmy Conta.';
+            } else {
+                badge.textContent = '● Esperando servidor…';
+                badge.className = 'estado error';
+                btn.disabled = false;
+                btn.textContent = '✅ Aceptar — Abrir Sanmy Conta';
+                ayuda.textContent = 'Si acaba de instalar, use el icono Sanmy Conta del escritorio. Reintentando conexión…';
+                setTimeout(comprobarServidor, 2500);
+            }
+        }
+        function entrarConta() {
+            var btn = document.getElementById('btn-aceptar');
+            btn.disabled = true;
+            btn.textContent = 'Abriendo…';
+            if (!servidorListo) {
+                btn.disabled = false;
+                btn.textContent = '✅ Aceptar — Abrir Sanmy Conta';
+                document.getElementById('texto-ayuda').textContent =
+                    'El servidor no está activo. Haga doble clic en el icono Sanmy Conta del escritorio e intente de nuevo.';
+                comprobarServidor();
+                return;
+            }
+            window.location.href = '/index.html';
+        }
+        comprobarServidor();
+    </script>
+</body>
+</html>

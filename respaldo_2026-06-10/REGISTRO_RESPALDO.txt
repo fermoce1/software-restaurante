@@ -1,0 +1,97 @@
+====================================
+RESPALDO SANMY RESTAURANTES TPV
+====================================
+
+Fecha: 10 de junio de 2026
+Hora: 04:08 PM
+Motivo: Respaldo antes de cambios de diseño solicitados por el usuario
+
+====================================
+ARCHIVOS RESPALDADOS
+====================================
+
+ARCHIVOS PRINCIPALES (ACTUALES):
+- tpv-solvermedia.html (6,454 bytes) - Interfaz principal del sistema
+- tpv-solvermedia.css (13,995 bytes) - Estilos responsivos del sistema
+- tpv-solvermedia.js (20,120 bytes) - Lógica JavaScript del sistema
+
+BASE DE DATOS:
+- database-schema.sql (11,072 bytes) - Estructura completa de BD SQLite
+- DATABASE_DOCUMENTATION.md (5,361 bytes) - Documentación técnica de BD
+
+PROTOTIPOS ANTERIORES (HISTÓRICOS):
+- index.html (5,650 bytes) - Primer prototipo de gestión de mesas
+- estilos.css (6,372 bytes) - Estilos del primer prototipo
+- script.js (8,978 bytes) - JavaScript del primer prototipo
+
+- tpv-completo.html (14,220 bytes) - Prototipo TPV completo
+- tpv-estilos.css (11,779 bytes) - Estilos del TPV completo
+- tpv-script.js (17,382 bytes) - JavaScript del TPV completo
+
+====================================
+CARACTERÍSTICAS ACTUALES DEL SISTEMA
+====================================
+
+NOMBRE: Sanmy Restaurantes TPV
+VERSIÓN: Prototipo v1.0
+ESTADO: Funcional para pruebas
+
+FUNCIONALIDADES IMPLEMENTADAS:
+✅ Selección de usuarios/empleados
+✅ Gestión de salones (3 salones con 24 mesas total)
+✅ Navegación automática a productos al seleccionar mesa
+✅ Catálogo de productos por familias (5 familias)
+✅ Sistema de comandas con cálculo automático
+✅ Envío a cocina con observaciones
+✅ División de cuentas
+✅ Unión de mesas (placeholder)
+✅ Sistema de cobro (efectivo, tarjeta, mixto, cortesía)
+✅ Liberación de mesas
+✅ Diseño responsivo
+✅ Base de datos SQLite completa con 16 tablas
+
+DISTRIBUCIÓN DE MESAS:
+- Salón Principal: 12 mesas (1-12)
+- Terraza: 8 mesas (13-20)
+- Sala Privada: 4 mesas (21-24)
+
+CONFIGURACIÓN TÉCNICA:
+- Frontend: HTML5 + CSS3 + JavaScript (Vanilla)
+- Base de Datos: SQLite (local)
+- Arquitectura: Cliente único (sin backend aún)
+- Sistema de archivos: Local en C:\Users\tecnosur\restaurante-prototipo\
+
+====================================
+PRÓXIMOS PASOS PLANIFICADOS
+====================================
+
+1. Mejoras de diseño del módulo de caja (solicitado por usuario)
+2. Desarrollo de backend con Node.js y Express
+3. Implementación de API REST
+4. Integración WebSocket para tiempo real
+5. Integración frontend-backend
+
+====================================
+NOTAS IMPORTANTES
+====================================
+
+- Los cambios de diseño se realizarán sobre los archivos principales
+- Este respaldo garantiza recuperación si algo sale mal
+- Los archivos históricos se mantienen como referencia
+- La estructura de base de datos está lista para implementación
+
+====================================
+INSTRUCCIONES DE RECUPERACIÓN
+====================================
+
+Para recuperar este respaldo:
+1. Copiar los archivos de esta carpeta a la carpeta principal
+2. Reemplazar los archivos actuales
+3. Verificar funcionamiento del sistema
+
+Carpeta original: C:\Users\tecnosur\restaurante-prototipo\
+Carpeta respaldo: C:\Users\tecnosur\restaurante-prototipo\respaldo_2026-06-10\
+
+====================================
+FIN DEL REGISTRO
+====================================

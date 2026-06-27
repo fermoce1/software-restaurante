@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4a54be">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Sanmy">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/pwa/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/pwa/icon-192.png">
+    <title>Conectar celular - Sanmy</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #1e293b;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .panel {
+            background: white;
+            color: #1e293b;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 { font-size: 26px; margin-bottom: 8px; color: #4a54be; }
+        .paso {
+            background: #f0fdf4;
+            border-left: 5px solid #22c55e;
+            padding: 14px 16px;
+            margin: 12px 0;
+            text-align: left;
+            font-size: 17px;
+            line-height: 1.5;
+            border-radius: 0 10px 10px 0;
+        }
+        .paso strong { color: #15803d; font-size: 18px; }
+        .paso-icono {
+            background: #faf5ff;
+            border-left-color: #9b51e0;
+        }
+        .paso-icono strong { color: #7c3aed; }
+        .qr-box {
+            background: #f8fafc;
+            border: 3px solid #4a54be;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        #qr-img { width: 260px; height: 260px; max-width: 100%; }
+        .url-grande {
+            font-family: monospace;
+            font-size: 20px;
+            font-weight: bold;
+            color: #4a54be;
+            word-break: break-all;
+            margin-top: 12px;
+        }
+        .wifi-nombre {
+            font-size: 22px;
+            font-weight: bold;
+            color: #b45309;
+            background: #fffbeb;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .btn-instalar-link {
+            display: inline-block;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #4a54be, #9b51e0);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .nota { font-size: 13px; color: #64748b; margin-top: 16px; }
+        @media print { body { background: white; } .panel { box-shadow: none; } }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h1>📱 Conectar celular o tablet</h1>
+        <p style="color:#64748b;margin-bottom:16px;">Siga estos 4 pasos</p>
+
+        <div class="paso">
+            <strong>1.</strong> Celular en la <strong>misma Wi‑Fi</strong> que esta PC
+            <div class="wifi-nombre" id="nombre-wifi">Cargando...</div>
+            <strong>Datos 4G apagados</strong>
+        </div>
+
+        <div class="paso" style="background:#eff6ff;border-color:#3b82f6;">
+            <strong>2.</strong> Abra <strong>Chrome</strong> en el celular y escriba:
+            <div class="url-grande" id="url-text">...</div>
+            <p style="font-size:14px;margin-top:8px;color:#475569;">Use <strong>puntos</strong>, no comas. Ejemplo: 192.168.1.37</p>
+        </div>
+
+        <div class="paso paso-icono">
+            <strong>3.</strong> Cree el <strong>icono Sanmy</strong> en la pantalla de inicio
+            <p style="font-size:15px;margin-top:8px;color:#475569;">En el celular, abra esta pagina y siga las instrucciones:</p>
+            <a class="btn-instalar-link" id="link-instalar" href="/instalar-app.html">📲 Crear icono en pantalla de inicio</a>
+            <p style="font-size:13px;margin-top:8px;color:#64748b;">Chrome: menu ⋮ → Instalar aplicacion / Anadir a pantalla de inicio</p>
+        </div>
+
+        <div class="paso" style="background:#f8fafc;border-color:#94a3b8;">
+            <strong>4.</strong> (Opcional) Escanee el QR si la camara abre el enlace solo
+        </div>
+
+        <div class="qr-box">
+            <img id="qr-img" alt="QR Sanmy" src="">
+        </div>
+
+        <p class="nota">Si no funciona: active hotspot de la PC y conecte el celular a esa red.<br>
+        Ejecute: <strong>SANMY-CELULAR-FACIL.bat</strong></p>
+    </div>
+
+    <script>
+        async function cargar() {
+            const wifiEl = document.getElementById('nombre-wifi');
+            try {
+                const perfil = await fetch('/api/red/wifi-nombre').then(r => r.json()).catch(() => ({}));
+                wifiEl.textContent = perfil.nombre || 'La misma Wi-Fi del restaurante';
+            } catch (e) {
+                wifiEl.textContent = 'La misma Wi-Fi del restaurante';
+            }
+
+            try {
+                const data = await fetch('/api/red/terminal').then(r => r.json());
+                const url = data.url || ('http://' + (data.ip_activa || '192.168.1.37') + ':3000/');
+                document.getElementById('url-text').textContent = url;
+                document.getElementById('qr-img').src = '/api/red/qr.png?url=' + encodeURIComponent(url) + '&t=' + Date.now();
+                var linkInstalar = document.getElementById('link-instalar');
+                if (linkInstalar) {
+                    linkInstalar.href = url.replace(/\/?$/, '/') + 'instalar-app.html';
+                }
+            } catch (e) {
+                document.getElementById('url-text').textContent = 'Inicie INICIAR-SERVIDOR.bat';
+            }
+        }
+        cargar();
+        setInterval(cargar, 15000);
+    </script>
+</body>
+</html>

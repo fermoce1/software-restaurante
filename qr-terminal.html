@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sanmy TPV — Código QR</title>
+    <link rel="stylesheet" href="/landing-sanmy.css">
+</head>
+<body class="landing-body">
+    <main class="landing" style="align-items: flex-start;">
+        <div class="landing-card">
+            <h1>🍽️ Sanmy TPV</h1>
+            <p class="landing-sub">Tablets y celulares en el restaurante</p>
+
+            <div class="landing-notice landing-notice--warn">
+                <strong>⚠️ El QR NO conecta al Wi‑Fi</strong>
+                El QR solo abre la página de Sanmy en el navegador.
+                Primero conecte el celular al Wi‑Fi <strong>manualmente</strong> (Ajustes → Wi‑Fi).
+            </div>
+
+            <div class="landing-notice landing-notice--ok" id="bloque-pasos">
+                <strong>📶 ANTES de escanear el QR:</strong>
+                <ol id="lista-pasos">
+                    <li>Cargando instrucciones…</li>
+                </ol>
+            </div>
+
+            <p class="landing-qr-hint" style="margin-bottom: var(--space-sm);"><strong>PASO FINAL</strong> — Escanee para abrir Sanmy:</p>
+            <div class="landing-qr-frame" style="margin-bottom: var(--space-md); border: 0.125rem dashed #cbd5e1; background: #f8fafc;">
+                <img id="qr-img" alt="Código QR Sanmy TPV" src="" style="width:100%;max-width:var(--qr-size);max-height:var(--qr-size);">
+            </div>
+
+            <div class="landing-url" id="url-text" style="font-size: var(--font-md); font-weight: 700; color: var(--color-primary); background: #eef2ff; padding: var(--space-sm); border-radius: var(--radius-sm);">Cargando…</div>
+            <p class="landing-qr-hint" style="margin-bottom: var(--space-md);">O escriba esa dirección en Chrome del celular</p>
+
+            <div class="landing-field no-print">
+                <label for="input-ip">IP PC</label>
+                <input type="text" id="input-ip" placeholder="Ej: 192.168.137.1" inputmode="decimal">
+            </div>
+
+            <div class="landing-btn-row no-print">
+                <button type="button" class="landing-btn landing-btn--sanmy" onclick="guardarYActualizar()">✔️ Guardar IP</button>
+                <button type="button" class="landing-btn landing-btn--muted" onclick="detectarIp()">🔄 IP correcta</button>
+                <button type="button" class="landing-btn landing-btn--muted" onclick="window.print()">🖨️ Imprimir</button>
+            </div>
+
+            <p class="landing-aviso no-print" id="aviso"></p>
+        </div>
+    </main>
+
+    <script>
+        function qrImageUrl(url) {
+            return '/api/red/qr.png?url=' + encodeURIComponent(url) + '&t=' + Date.now();
+        }
+
+        function mostrarUrl(url) {
+            document.getElementById('url-text').textContent = url;
+            document.getElementById('qr-img').src = qrImageUrl(url);
+        }
+
+        function actualizarPasos(data) {
+            var lista = document.getElementById('lista-pasos');
+            if (!lista) return;
+            if (data.modo_hotspot && data.ip_hotspot) {
+                lista.innerHTML =
+                    '<li>En la PC: <strong>Zona con cobertura inalámbrica</strong> debe estar <strong>ON</strong></li>' +
+                    '<li>En el celular: <strong>Ajustes → Wi‑Fi</strong></li>' +
+                    '<li>Conéctese al Wi‑Fi del hotspot de esta PC</li>' +
+                    '<li><strong>Apague datos móviles (4G)</strong></li>' +
+                    '<li>Ya conectado al Wi‑Fi → escanee el QR</li>';
+            } else {
+                lista.innerHTML =
+                    '<li>Celular y PC en la <strong>misma Wi‑Fi</strong> del restaurante</li>' +
+                    '<li><strong>Apague datos móviles (4G)</strong></li>' +
+                    '<li>Si no funciona: hotspot de la PC (<strong>ACTIVAR-HOTSPOT.bat</strong>)</li>' +
+                    '<li>Ya conectado al Wi‑Fi → escanee el QR</li>';
+            }
+        }
+
+        async function cargarDatos() {
+            var aviso = document.getElementById('aviso');
+            try {
+                var res = await fetch('/api/red/terminal');
+                var data = await res.json();
+                actualizarPasos(data);
+                if (data.ip_activa) {
+                    document.getElementById('input-ip').value = data.ip_activa;
+                }
+                if (data.url) {
+                    mostrarUrl(data.url);
+                    aviso.textContent = data.modo_hotspot
+                        ? 'Hotspot activo: conecte el celular al Wi‑Fi del hotspot antes de escanear.'
+                        : 'Si no abre: use ACTIVAR-HOTSPOT.bat y pulse "IP correcta".';
+                } else {
+                    aviso.textContent = 'No se detectó IP. Use MOSTRAR-IP-SERVIDOR.bat';
+                }
+            } catch (e) {
+                aviso.textContent = 'Inicie el servidor con ABRIR-SISTEMA.bat';
+            }
+        }
+
+        async function guardarYActualizar() {
+            var ip = document.getElementById('input-ip').value.trim();
+            var aviso = document.getElementById('aviso');
+            if (!ip) {
+                aviso.textContent = 'Escriba la IP de la PC.';
+                return;
+            }
+            try {
+                var res = await fetch('/api/red/terminal/ip', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ip: ip })
+                });
+                var data = await res.json();
+                if (!res.ok) {
+                    aviso.textContent = data.error || 'IP inválida';
+                    return;
+                }
+                mostrarUrl(data.url);
+                aviso.textContent = 'QR actualizado. Conecte el celular al Wi‑Fi y escanee.';
+            } catch (e) {
+                aviso.textContent = '¿Servidor encendido?';
+            }
+        }
+
+        async function detectarIp() {
+            var aviso = document.getElementById('aviso');
+            try {
+                var res = await fetch('/api/red/terminal');
+                var data = await res.json();
+                var ip = data.ip_activa || data.ip_hotspot || (data.ips && data.ips[0]) || '';
+                if (!ip) {
+                    aviso.textContent = 'No se detectó IP.';
+                    return;
+                }
+                document.getElementById('input-ip').value = ip;
+                actualizarPasos(data);
+                await guardarYActualizar();
+            } catch (e) {
+                aviso.textContent = 'No se pudo detectar la IP.';
+            }
+        }
+
+        cargarDatos();
+    </script>
+</body>
+</html>

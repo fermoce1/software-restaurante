@@ -1,0 +1,738 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.tpv-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #16213e;
+}
+
+/* Header */
+.tpv-header {
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #e94560;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.header-center {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.salon-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.salon-selector select {
+    background: #0f3460;
+    color: white;
+    border: 2px solid #e94560;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.mesa-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 13px;
+}
+
+.mesa-actual {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.mesa-estado {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.datetime {
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    text-align: right;
+    opacity: 0.8;
+}
+
+.total-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e94560;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Contenido principal */
+.tpv-main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Panel izquierdo */
+.left-panel {
+    width: 380px;
+    background: #0f3460;
+    border-right: 2px solid #1a1a2e;
+    display: flex;
+    flex-direction: column;
+}
+
+.catalogo-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.catalogo-header {
+    margin-bottom: 15px;
+}
+
+.catalogo-header h3 {
+    color: #e94560;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #1a1a2e;
+    border-radius: 8px;
+    background: #16213e;
+    color: white;
+    font-size: 13px;
+}
+
+.familias-container {
+    margin-bottom: 15px;
+}
+
+.familia-tabs {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.familia-tab {
+    flex: 1;
+    min-width: 80px;
+    padding: 8px 12px;
+    background: #16213e;
+    border: 2px solid #1a1a2e;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.3s;
+}
+
+.familia-tab:hover {
+    background: #1a1a2e;
+}
+
+.familia-tab.active {
+    background: #e94560;
+    border-color: #e94560;
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.producto-card {
+    background: #16213e;
+    border: 2px solid #1a1a2e;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.producto-card:hover {
+    border-color: #e94560;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(233, 69, 96, 0.3);
+}
+
+.producto-icon {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.producto-nombre {
+    font-size: 11px;
+    color: white;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.producto-precio {
+    font-size: 12px;
+    color: #e94560;
+    font-weight: bold;
+}
+
+/* Panel de gestión */
+.gestion-section {
+    border-top: 2px solid #1a1a2e;
+    background: #16213e;
+}
+
+.gestion-tabs {
+    display: flex;
+    border-bottom: 2px solid #1a1a2e;
+}
+
+.gestion-tab {
+    flex: 1;
+    padding: 12px;
+    background: #0f3460;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+.gestion-tab:hover {
+    background: #1a1a2e;
+}
+
+.gestion-tab.active {
+    background: #16213e;
+    border-bottom: 2px solid #e94560;
+}
+
+.gestion-content {
+    height: 200px;
+    overflow-y: auto;
+}
+
+.gestion-panel {
+    display: none;
+    padding: 15px;
+}
+
+.gestion-panel.active {
+    display: block;
+}
+
+.mesas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+}
+
+.mesa-mini {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s;
+    border: 2px solid #1a1a2e;
+}
+
+.mesa-mini:hover {
+    transform: scale(1.1);
+}
+
+.mesa-mini.libre {
+    background: #28a745;
+}
+
+.mesa-mini.ocupada {
+    background: #dc3545;
+}
+
+.mesa-mini.reservada {
+    background: #ffc107;
+}
+
+.mesa-mini.selected {
+    border: 3px solid #e94560;
+    box-shadow: 0 0 0 2px rgba(233, 69, 96, 0.5);
+}
+
+.usuarios-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.usuario-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #0f3460;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.usuario-item:hover {
+    background: #1a1a2e;
+}
+
+.usuario-item.active {
+    border: 2px solid #e94560;
+}
+
+.usuario-avatar {
+    font-size: 24px;
+}
+
+.usuario-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.usuario-nombre {
+    font-size: 13px;
+    color: white;
+    font-weight: 500;
+}
+
+.usuario-rol {
+    font-size: 11px;
+    color: #aaa;
+}
+
+.usuario-status {
+    font-size: 16px;
+}
+
+.usuario-status.active {
+    color: #28a745;
+}
+
+.usuario-status.inactive {
+    color: #ffc107;
+}
+
+.reportes-quick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.reporte-btn {
+    padding: 12px;
+    background: #0f3460;
+    color: white;
+    border: 2px solid #1a1a2e;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.3s;
+}
+
+.reporte-btn:hover {
+    background: #1a1a2e;
+    border-color: #e94560;
+}
+
+/* Panel central */
+.center-panel {
+    flex: 1;
+    background: #16213e;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.comanda-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #0f3460;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.comanda-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.comanda-header h3 {
+    color: #e94560;
+    font-size: 18px;
+}
+
+.comanda-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.comanda-btn {
+    padding: 8px 15px;
+    background: #16213e;
+    color: white;
+    border: 2px solid #1a1a2e;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+.comanda-btn:hover {
+    background: #1a1a2e;
+    border-color: #e94560;
+}
+
+.comanda-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 15px;
+    background: #16213e;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.info-value {
+    font-weight: bold;
+    color: #e94560;
+}
+
+.comanda-items {
+    flex: 1;
+    overflow-y: auto;
+    background: #16213e;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.empty-state span {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.comanda-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #0f3460;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+}
+
+.comanda-item:hover {
+    background: #1a1a2e;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-nombre {
+    font-size: 13px;
+    color: white;
+    font-weight: 500;
+}
+
+.item-cantidad {
+    font-size: 11px;
+    color: #aaa;
+}
+
+.item-precio {
+    font-size: 14px;
+    color: #e94560;
+    font-weight: bold;
+}
+
+.item-eliminar {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 11px;
+    margin-left: 10px;
+}
+
+.observaciones-section {
+    margin-bottom: 15px;
+}
+
+.observaciones-section label {
+    display: block;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.observaciones-section textarea {
+    width: 100%;
+    padding: 10px;
+    background: #16213e;
+    color: white;
+    border: 2px solid #1a1a2e;
+    border-radius: 8px;
+    font-size: 13px;
+    resize: none;
+    height: 60px;
+}
+
+.comanda-footer {
+    background: #16213e;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.totales {
+    margin-bottom: 15px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.total-row.main-total {
+    font-size: 18px;
+    font-weight: bold;
+    color: #e94560;
+    border-top: 2px solid #1a1a2e;
+    padding-top: 10px;
+    margin-top: 5px;
+}
+
+.comanda-botones {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.btn-action {
+    padding: 12px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-enviar {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.btn-cobrar {
+    background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+}
+
+.btn-dividir {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.btn-unir {
+    background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+}
+
+/* Panel derecho */
+.right-panel {
+    width: 280px;
+    background: #0f3460;
+    border-left: 2px solid #1a1a2e;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.acciones-rapidas h3 {
+    color: #e94560;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.accion-group {
+    margin-bottom: 20px;
+}
+
+.accion-group h4 {
+    color: white;
+    font-size: 13px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #1a1a2e;
+}
+
+.accion-btn {
+    width: 100%;
+    padding: 10px;
+    background: #16213e;
+    color: white;
+    border: 2px solid #1a1a2e;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+}
+
+.accion-btn:hover {
+    background: #1a1a2e;
+    border-color: #e94560;
+}
+
+.sistema-status {
+    background: #16213e;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 12px;
+    border-bottom: 1px solid #1a1a2e;
+}
+
+.status-item:last-child {
+    border-bottom: none;
+}
+
+.status-label {
+    color: #aaa;
+}
+
+.status-value {
+    font-weight: 600;
+}
+
+.status-value.online {
+    color: #28a745;
+}
+
+.status-value.connected {
+    color: #28a745;
+}
+
+.status-value.offline {
+    color: #dc3545;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f3460;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1a1a2e;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e94560;
+}

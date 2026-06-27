@@ -1,0 +1,526 @@
+/**
+ * Sanmy — pantallas de inicio (abrir, QR, icono Android)
+ * Unidades relativas: rem, vw, vh, clamp — sin tamaños fijos críticos
+ */
+:root {
+    --font-base: clamp(0.8125rem, 0.75rem + 0.35vw, 1rem);
+    --font-sm: clamp(0.6875rem, 0.65rem + 0.2vw, 0.8125rem);
+    --font-md: clamp(0.875rem, 0.8rem + 0.35vw, 1.0625rem);
+    --font-lg: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    --font-xl: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+    --font-2xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 2.5rem;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+    --radius-pill: 999rem;
+
+    --content-max: min(94vw, 56rem);
+    --card-max: min(94vw, 32rem);
+    --qr-size: min(42vw, 28rem, 48vh);
+
+    --color-primary: #4a54be;
+    --color-primary-dark: #312e81;
+    --color-surface: rgba(255, 255, 255, 0.95);
+    --color-text-muted: #64748b;
+    --shadow-card: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+    --shadow-btn: 0 0.35rem 1.25rem rgba(0, 0, 0, 0.2);
+
+    --gradient-bg: linear-gradient(145deg, #4a54be 0%, #6c5ce7 45%, #9b51e0 100%);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    font-size: 100%;
+}
+
+html,
+body {
+    min-height: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body.landing-body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: var(--font-base);
+    line-height: 1.45;
+    color: #fff;
+    background: var(--gradient-bg);
+    background-attachment: fixed;
+}
+
+/* —— Layout principal —— */
+.landing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: var(--space-md);
+    padding-top: max(var(--space-md), env(safe-area-inset-top));
+    padding-bottom: max(var(--space-lg), env(safe-area-inset-bottom));
+}
+
+.landing-grid {
+    width: 100%;
+    max-width: var(--content-max);
+    display: grid;
+    gap: var(--space-lg);
+    align-items: center;
+    justify-content: center;
+}
+
+.landing-grid--with-qr {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) and (min-height: 28rem) {
+    .landing-grid--with-qr {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: var(--space-xl);
+    }
+}
+
+@media (min-width: 64rem) {
+    .landing-grid--with-qr {
+        grid-template-columns: minmax(0, 1fr) minmax(16rem, 28rem);
+    }
+}
+
+.landing-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: var(--card-max);
+    margin: 0 auto;
+}
+
+.landing-qr-panel {
+    width: 100%;
+    max-width: var(--qr-size);
+    margin: 0 auto;
+}
+
+.landing-qr-panel[hidden] {
+    display: none !important;
+}
+
+/* —— Tipografía —— */
+.landing-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.landing-logo {
+    font-size: var(--font-2xl);
+    line-height: 1;
+}
+
+.landing-title {
+    font-size: var(--font-xl);
+    letter-spacing: 0.03em;
+    font-weight: 800;
+}
+
+.landing-sub {
+    font-size: var(--font-sm);
+    opacity: 0.92;
+    margin-bottom: var(--space-md);
+    max-width: 28rem;
+}
+
+/* —— Badge estado —— */
+.landing-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--font-sm);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.15);
+    margin-bottom: var(--space-md);
+}
+
+.landing-badge--ok {
+    background: rgba(34, 197, 94, 0.28);
+}
+
+.landing-badge--error {
+    background: rgba(239, 68, 68, 0.32);
+}
+
+/* —— QR —— */
+.landing-qr-card {
+    width: 100%;
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    color: #1e293b;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+}
+
+.landing-qr-card strong {
+    display: block;
+    font-size: var(--font-md);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-sm);
+}
+
+.landing-qr-frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: var(--space-xs);
+}
+
+.landing-qr-card img {
+    display: block;
+    width: 100%;
+    max-width: var(--qr-size);
+    height: auto;
+    max-height: var(--qr-size);
+    object-fit: contain;
+}
+
+.landing-qr-hint {
+    font-size: var(--font-sm);
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+    line-height: 1.4;
+}
+
+.landing-url {
+    font-family: ui-monospace, monospace;
+    font-size: var(--font-sm);
+    margin-top: var(--space-xs);
+    word-break: break-all;
+    color: #475569;
+}
+
+/* —— Botones —— */
+.landing-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    width: 100%;
+    max-width: var(--card-max);
+    margin-top: var(--space-sm);
+}
+
+.landing-btn {
+    width: 100%;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--font-md);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.landing-btn--primary {
+    color: var(--color-primary-dark);
+    background: #fff;
+    box-shadow: var(--shadow-btn);
+}
+
+.landing-btn--primary:hover:not(:disabled) {
+    transform: translateY(-0.0625rem);
+}
+
+.landing-btn--primary:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.landing-btn--ghost {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 0.125rem solid rgba(255, 255, 255, 0.4);
+}
+
+.landing-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.landing-help {
+    font-size: var(--font-sm);
+    opacity: 0.88;
+    max-width: 28rem;
+    margin-top: var(--space-xs);
+}
+
+/* —— Links —— */
+.landing-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    justify-content: center;
+    width: 100%;
+    margin-top: var(--space-md);
+}
+
+.landing-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: var(--font-sm);
+    font-weight: 700;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.14);
+    border: 0.0625rem solid rgba(255, 255, 255, 0.22);
+}
+
+.landing-links a:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+/* —— Card blanca (qr-terminal) —— */
+.landing-card {
+    width: 100%;
+    max-width: min(94vw, 36rem);
+    margin: var(--space-md) auto var(--space-xl);
+    padding: var(--space-lg);
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    color: #1e293b;
+    text-align: center;
+}
+
+.landing-card h1 {
+    font-size: var(--font-lg);
+    margin-bottom: var(--space-xs);
+}
+
+.landing-card .landing-sub {
+    color: var(--color-text-muted);
+}
+
+.landing-notice {
+    text-align: left;
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+    font-size: var(--font-sm);
+    line-height: 1.5;
+}
+
+.landing-notice--warn {
+    background: #fef2f2;
+    border: 0.125rem solid #f87171;
+    color: #991b1b;
+}
+
+.landing-notice--ok {
+    background: #ecfdf5;
+    border: 0.125rem solid #34d399;
+    color: #065f46;
+}
+
+.landing-notice strong {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-md);
+}
+
+.landing-notice ol {
+    margin: var(--space-sm) 0 0 1.25rem;
+    padding: 0;
+}
+
+.landing-notice li {
+    margin-bottom: var(--space-xs);
+}
+
+.landing-field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    text-align: left;
+    align-items: center;
+}
+
+.landing-field label {
+    font-size: var(--font-sm);
+    font-weight: 700;
+    color: #475569;
+    min-width: min(100%, 5.5rem);
+}
+
+.landing-field input {
+    flex: 1 1 12rem;
+    min-width: 0;
+    padding: var(--space-sm) var(--space-md);
+    border: 0.125rem solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-md);
+}
+
+.landing-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    justify-content: center;
+}
+
+.landing-btn-row .landing-btn {
+    flex: 1 1 auto;
+    min-width: min(100%, 8rem);
+    width: auto;
+}
+
+.landing-btn--sanmy {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.landing-btn--muted {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.landing-aviso {
+    font-size: var(--font-sm);
+    color: #b45309;
+    background: #fffbeb;
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    margin-top: var(--space-md);
+    text-align: left;
+}
+
+/* Pantallas muy bajas */
+@media (max-height: 40rem) {
+    :root {
+        --qr-size: min(38vw, 20rem, 36vh);
+    }
+
+    .landing {
+        align-items: flex-start;
+        padding-top: var(--space-sm);
+    }
+
+    .landing-help--collapse {
+        display: none;
+    }
+}
+
+/* Monitores grandes */
+@media (min-width: 80rem) and (min-height: 45rem) {
+    :root {
+        --qr-size: min(22rem, 40vh);
+        --content-max: min(90vw, 64rem);
+    }
+}
+
+@media print {
+    body.landing-body {
+        background: #fff;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Guía instalación Android */
+.solo-en-pc {
+    display: block;
+}
+
+.guia-instalar {
+    width: 100%;
+    max-width: 28rem;
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: var(--radius-lg);
+    color: #1e293b;
+    text-align: left;
+    box-shadow: var(--shadow-card);
+    display: none;
+}
+
+html.android-mobile .guia-android,
+html.ios-mobile .guia-ios {
+    display: block;
+}
+
+.guia-instalar h2 {
+    font-size: var(--font-md);
+    color: var(--color-primary-dark);
+    margin-bottom: var(--space-sm);
+}
+
+.guia-instalar ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.guia-instalar li {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: flex-start;
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-sm);
+    line-height: 1.45;
+}
+
+.guia-paso-num {
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: var(--font-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guia-nota {
+    font-size: var(--font-sm);
+    color: #b45309;
+    background: #fffbeb;
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    margin-top: var(--space-sm);
+    line-height: 1.45;
+}
+
+@media (max-width: 48rem) {
+    .solo-en-pc {
+        display: none !important;
+    }
+}

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanmy Restaurantes TPV</title>
+    <link rel="stylesheet" href="tpv-solvermedia-new.css?v=12">
+        <style>
+        /* User Switcher Styles */
+        .user-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+        
+        .user-label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .user-dropdown {
+            background: white;
+            color: #667eea;
+            padding: 4px 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 150px;
+        }
+        
+        .user-dropdown:hover {
+            background: #f0f0f0;
+        }
+        
+        .user-dropdown:focus {
+            outline: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Active User Indicator */
+        .empleado-activo {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* Empleados Workspace Styles */
+        .empleados-workspace {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        </style>
+</head>
+<body>
+    <!-- FASE 1: Pantalla de Login (Visible por defecto) -->
+    <div class="login-screen" id="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🍽️ SANMY RESTAURANTES</h1>
+                <h2>Sistema TPV</h2>
+            </div>
+            <div class="section-header">
+                <h3>👤 Seleccione su Usuario</h3>
+                <p>Inicie sesión seleccionando su usuario</p>
+            </div>
+            <div class="empleados-grid" id="employees-grid">
+                <div class="empleado-card" data-empleado="Carlos Rodríguez" onclick="
+                    empleadoActual = {nombre: 'Carlos Rodríguez'};
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-pos-workspace').style.display = 'block';
+                    setTimeout(function() {
+                        document.querySelector('[data-section=&quot;salones&quot;]').click();
+                    }, 100);
+                " style="display: flex; flex-direction: column; align-items: center; cursor: pointer; background: white; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                    <div class="empleado-avatar" style="font-size: 64px; margin-bottom: 15px;">👨‍🍳</div>
+                    <div class="empleado-nombre" style="font-size: 20px; font-weight: bold; color: #333; margin-bottom: 8px;">Carlos Rodríguez</div>
+                    <div class="empleado-rol" style="font-size: 14px; color: #666;">Mesero</div>
+                </div>
+                <div class="empleado-card" data-empleado="María González" onclick="
+                    empleadoActual = {nombre: 'María González'};
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-pos-workspace').style.display = 'block';
+                    setTimeout(function() {
+                        document.querySelector('[data-section=&quot;salones&quot;]').click();
+                    }, 100);
+                " style="display: flex; flex-direction: column; align-items: center; cursor: pointer; background: white; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                    <div class="empleado-avatar" style="font-size: 64px; margin-bottom: 15px;">👩‍🍳</div>
+                    <div class="empleado-nombre" style="font-size: 20px; font-weight: bold; color: #333; margin-bottom: 8px;">María González</div>
+                    <div class="empleado-rol" style="font-size: 14px; color: #666;">Mesera</div>
+                </div>
+                <div class="empleado-card" data-empleado="Juan Pérez" onclick="
+                    empleadoActual = {nombre: 'Juan Pérez'};
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-pos-workspace').style.display = 'block';
+                    setTimeout(function() {
+                        document.querySelector('[data-section=&quot;salones&quot;]').click();
+                    }, 100);
+                " style="display: flex; flex-direction: column; align-items: center; cursor: pointer; background: white; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                    <div class="empleado-avatar" style="font-size: 64px; margin-bottom: 15px;">👨‍🍳</div>
+                    <div class="empleado-nombre" style="font-size: 20px; font-weight: bold; color: #333; margin-bottom: 8px;">Juan Pérez</div>
+                    <div class="empleado-rol" style="font-size: 14px; color: #666;">Cocinero</div>
+                </div>
+                <div class="empleado-card" data-empleado="Ana Martínez" onclick="
+                    empleadoActual = {nombre: 'Ana Martínez'};
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-pos-workspace').style.display = 'block';
+                    setTimeout(function() {
+                        document.querySelector('[data-section=&quot;salones&quot;]').click();
+                    }, 100);
+                " style="display: flex; flex-direction: column; align-items: center; cursor: pointer; background: white; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                    <div class="empleado-avatar">�‍🍳</div>
+                    <div class="empleado-nombre" style="font-size: 20px; font-weight: bold; color: #333; margin-bottom: 8px;">Ana Martínez</div>
+                    <div class="empleado-rol" style="font-size: 14px; color: #666;">Mesera</div>
+                </div>
+                <div class="empleado-card" data-empleado="Pedro López" onclick="
+                    empleadoActual = {nombre: 'Pedro López'};
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-pos-workspace').style.display = 'block';
+                    setTimeout(function() {
+                        document.querySelector('[data-section=&quot;salones&quot;]').click();
+                    }, 100);
+                " style="display: flex; flex-direction: column; align-items: center; cursor: pointer; background: white; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                    <div class="empleado-avatar" style="font-size: 64px; margin-bottom: 15px;">👨‍🍳</div>
+                    <div class="empleado-nombre" style="font-size: 20px; font-weight: bold; color: #333; margin-bottom: 8px;">Pedro López</div>
+                    <div class="empleado-rol" style="font-size: 14px; color: #666;">Mesero</div>
+                </div>
+                <div class="empleado-card" data-empleado="Laura Sánchez" onclick="
+                    empleadoActual = {nombre: 'Laura Sánchez'};
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-pos-workspace').style.display = 'block';
+                    setTimeout(function() {
+                        document.querySelector('[data-section=&quot;salones&quot;]').click();
+                    }, 100);
+                " style="display: flex; flex-direction: column; align-items: center; cursor: pointer; background: white; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+                    <div class="empleado-avatar" style="font-size: 64px; margin-bottom: 15px;">👩‍🍳</div>
+                    <div class="empleado-nombre" style="font-size: 20px; font-weight: bold; color: #333; margin-bottom: 8px;">Laura Sánchez</div>
+                    <div class="empleado-rol" style="font-size: 14px; color: #666;">Mesera</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FASE 2: Espacio de trabajo POS (Oculto inicialmente) -->
+    <div class="pos-workspace" id="main-pos-workspace" style="display: none;">
+        <!-- Header Principal con Navegación -->
+        <header class="main-header">
+            <div class="logo-section">
+                <span class="logo-icon">🍽️</span>
+                <span class="logo-text">SANMY RESTAURANTES TPV</span>
+            </div>
+            
+            <nav class="main-nav">
+                <button class="nav-tab active" data-section="empleados">👤 Empleados</button>
+                <button class="nav-tab" data-section="salones">🏛️ Salones</button>
+                <button class="nav-tab" data-section="productos">📦 Productos</button>
+            </nav>
+            
+            <div class="header-info">
+                <!-- User Switcher Component -->
+                <div class="user-switcher">
+                    <span class="user-label">👤 Usuario:</span>
+                    <select id="user-selector" class="user-dropdown" onchange="cambiarUsuarioActivo(this.value)">
+                        <option value="">Seleccione usuario</option>
+                        <option value="Carlos Rodríguez">Carlos Rodríguez</option>
+                        <option value="María González">María González</option>
+                        <option value="Juan Pérez">Juan Pérez</option>
+                        <option value="Ana Martínez">Ana Martínez</option>
+                        <option value="Pedro López">Pedro López</option>
+                        <option value="Laura Sánchez">Laura Sánchez</option>
+                    </select>
+                </div>
+                <span id="fecha-actual" class="date-time"></span>
+                <span id="hora-actual" class="date-time"></span>
+                <span class="total-display">Total: <span id="total-general">₡0</span></span>
+            </div>
+        </header>
+
+        <div class="tpv-container">
+            <!-- Panel de Empleados (Usuarios) -->
+            <section class="content-section" id="section-empleados">
+                <div class="empleados-workspace">
+                    <div class="section-header">
+                        <h2>👥 Gestión de Usuarios</h2>
+                        <p>Seleccione un usuario para cambiar la sesión activa</p>
+                    </div>
+                    
+                    <!-- Grid de empleados para cambio rápido -->
+                    <div class="empleados-grid" id="usuarios-grid">
+                        <!-- Los usuarios se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel de Mesas y Salones (Paso 2) -->
+            <section class="content-section active" id="section-salones">
+                <div class="salon-workspace">
+                    <!-- Título del salón activo -->
+                    <div class="salon-title">
+                        <h2 id="active-salon-name">Salón Principal</h2>
+                    </div>
+
+                    <!-- Botones de selección de salón -->
+                    <div class="salon-selector-buttons">
+                        <button class="salon-btn active" data-salon="salon1" style="background: #3cae3c;">Salón Principal</button>
+                        <button class="salon-btn" data-salon="salon2" style="background: #ff6b9d;">Terraza</button>
+                        <button class="salon-btn" data-salon="salon3" style="background: #9b59b6;">Sala Privada</button>
+                    </div>
+
+                    <!-- Etiqueta de modo -->
+                    <div class="mode-label">
+                        <span>Modo Diseño</span>
+                    </div>
+
+                    <!-- Grid de mesas -->
+                    <div class="mesas-grid" id="mesas-grid">
+                        <!-- Las mesas se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel de Productos (Paso 3) -->
+            <section class="content-section" id="section-productos">
+                <div class="productos-header">
+                    <div class="productos-nav">
+                        <button class="nav-btn" onclick="irASalones()">← Volver a Mesas</button>
+                        <div class="mesa-resumen">
+                            <span>🪑 Mesa: <span id="resumen-mesa">-</span></span>
+                            <span>👤 Cliente: <span id="resumen-clientes">-</span></span>
+                            <span>⏰ <span id="resumen-tiempo">-</span></span>
+                        </div>
+                        <button class="nav-btn btn-liberar" onclick="liberarMesaDesdeProductos()">🧹 Liberar Mesa</button>
+                    </div>
+                    
+                    <div class="familias-tabs">
+                        <button class="familia-tab active" data-familia="todos">📋 Todos</button>
+                        <button class="familia-tab" data-familia="bebidas">🥤 Bebidas</button>
+                        <button class="familia-tab" data-familia="entradas">🥗 Entradas</button>
+                        <button class="familia-tab" data-familia="sopas">🍲 Sopas</button>
+                        <button class="familia-tab" data-familia="platos">🍛 Platos Fuertes</button>
+                        <button class="familia-tab" data-familia="postres">🍰 Postres</button>
+                    </div>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="search-productos" placeholder="🔍 Buscar producto...">
+                    </div>
+                </div>
+                
+                <div class="productos-main">
+                    <!-- Grid de productos -->
+                    <div class="productos-grid" id="productos-grid">
+                        <!-- Los productos se cargarán dinámicamente -->
+                    </div>
+                    
+                    <!-- Panel de comanda actual -->
+                    <div class="comanda-panel">
+                        <div class="comanda-header">
+                            <h3>📋 Comanda Actual</h3>
+                            <div class="comanda-totales">
+                                <span>Subtotal: <span id="comanda-subtotal">₡0</span></span>
+                                <span>IVA: <span id="comanda-iva">₡0</span></span>
+                                <span class="total">Total: <span id="comanda-total">₡0</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="comanda-items" id="comanda-items">
+                            <div class="empty-state">
+                                <span>📋</span>
+                                <p>Agrega productos a la comanda</p>
+                            </div>
+                        </div>
+                        
+                        <div class="observaciones-box">
+                            <label>📝 Observaciones a cocina:</label>
+                            <textarea id="observaciones" placeholder="Sin cebolla, picante, etc."></textarea>
+                        </div>
+                        
+                        <div class="comanda-acciones">
+                            <button class="btn-comanda btn-enviar" onclick="envarACocina()">👨‍🍳 Enviar a Cocina</button>
+                            <button class="btn-comanda btn-cobrar" onclick="cobrar()">💳 Cobrar</button>
+                            <button class="btn-comanda btn-dividir" onclick="dividirCuenta()">➗ Dividir</button>
+                            <button class="btn-comanda btn-unir" onclick="unirMesas()">🔗 Unir Mesas</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Variable global necesaria para el login inline
+        var empleadoActual = null;
+        
+        // Variables de estado
+        let salonActual = 'salon1';
+        let mesaActual = null;
+
+        // FUNCIÓN DE LOGIN CRÍTICA - Función simple y directa
+        function loginUsuario(nombreEmpleado) {
+            console.log('LoginUsuario llamado:', nombreEmpleado);
+            
+            try {
+                // Establecer el empleado actual
+                empleadoActual = { nombre: nombreEmpleado };
+                
+                // Actualizar el dropdown del switcher de usuario
+                const userSelector = document.getElementById('user-selector');
+                if (userSelector) {
+                    userSelector.value = nombreEmpleado;
+                }
+                
+                // FASE 2: Ocultar pantalla de login, mostrar POS workspace
+                const loginScreen = document.getElementById('login-screen');
+                const posWorkspace = document.getElementById('main-pos-workspace');
+                
+                if (loginScreen && posWorkspace) {
+                    loginScreen.style.display = 'none';
+                    posWorkspace.style.display = 'block';
+                    console.log('Login exitoso - POS visible');
+                } else {
+                    console.error('No se encontraron elementos login-screen o main-pos-workspace');
+                }
+                
+                // Programáticamente hacer click en tab "Salones"
+                const salonesTab = document.querySelector('[data-section="salones"]');
+                if (salonesTab) {
+                    setTimeout(() => {
+                        salonesTab.click();
+                        console.log('Salones activado');
+                    }, 100);
+                } else {
+                    console.error('No se encontró tab Salones');
+                }
+            } catch (error) {
+                console.error('Error en login:', error);
+                alert('Error en login: ' + error.message);
+            }
+        }
+
+        // También crear window.loginUser para compatibilidad
+        window.loginUser = loginUsuario;
+
+        // Datos de empleados
+        const empleados = [
+            { id: 1, nombre: 'Carlos Rodríguez', rol: 'Mesero', avatar: '👨‍🍳' },
+            { id: 2, nombre: 'María González', rol: 'Mesera', avatar: '👩‍🍳' },
+            { id: 3, nombre: 'Juan Pérez', rol: 'Cocinero', avatar: '👨‍🍳' },
+            { id: 4, nombre: 'Ana Martínez', rol: 'Mesera', avatar: '👩‍🍳' },
+            { id: 5, nombre: 'Pedro López', rol: 'Mesero', avatar: '👨‍🍳' },
+            { id: 6, nombre: 'Laura Sánchez', rol: 'Mesera', avatar: '👩‍🍳' },
+        ];
+
+        // Variables de estado
+        let empleadoActual = null;
+        let salonActual = 'salon1';
+        let mesaActual = null;
+
+        // Función para cargar usuarios en la sección de gestión
+        function cargarUsuariosGestion() {
+            const grid = document.getElementById('usuarios-grid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            
+            empleados.forEach(empleado => {
+                const card = document.createElement('div');
+                card.className = 'empleado-card';
+                card.style.cursor = 'pointer';
+                
+                // Marcar usuario actual
+                if (empleadoActual && empleadoActual.nombre === empleado.nombre) {
+                    card.style.border = '3px solid #667eea';
+                    card.style.backgroundColor = '#f0f4ff';
+                }
+                
+                card.innerHTML = `
+                    <div class="empleado-avatar">${empleado.avatar}</div>
+                    <div class="empleado-nombre">${empleado.nombre}</div>
+                    <div class="empleado-rol">${empleado.rol}</div>
+                    ${empleadoActual && empleadoActual.nombre === empleado.nombre ? '<div class="empleado-activo">✓ Activo</div>' : ''}
+                `;
+                
+                card.addEventListener('click', function() {
+                    autenticarUsuario(empleado.nombre, false);
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+        let empleadoActual = null;
+        let salonActual = 'salon1';
+        let mesaActual = null;
+        
+        // Datos de mesas
+        const mesasPorSalon = {
+            salon1: [
+                { id: 1, numero: 1, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 2, numero: 2, estado: 'ocupada', clientes: 4, tiempo: 45, total: 25000 },
+                { id: 3, numero: 3, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 4, numero: 4, estado: 'reservada', clientes: 0, tiempo: 0, total: 0 },
+                { id: 5, numero: 5, estado: 'ocupada', clientes: 2, tiempo: 30, total: 15000 },
+                { id: 6, numero: 6, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 7, numero: 7, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 8, numero: 8, estado: 'cuenta', clientes: 3, tiempo: 60, total: 35000 },
+                { id: 9, numero: 9, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 10, numero: 10, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 11, numero: 11, estado: 'ocupada', clientes: 6, tiempo: 25, total: 42000 },
+                { id: 12, numero: 12, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+            ],
+            salon2: [
+                { id: 13, numero: 13, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 14, numero: 14, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 15, numero: 15, estado: 'ocupada', clientes: 2, tiempo: 20, total: 12000 },
+                { id: 16, numero: 16, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 17, numero: 17, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 18, numero: 18, estado: 'reservada', clientes: 0, tiempo: 0, total: 0 },
+                { id: 19, numero: 19, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 20, numero: 20, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+            ],
+            salon3: [
+                { id: 21, numero: 21, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 22, numero: 22, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+                { id: 23, numero: 23, estado: 'ocupada', clientes: 8, tiempo: 50, total: 55000 },
+                { id: 24, numero: 24, estado: 'libre', clientes: 0, tiempo: 0, total: 0 },
+            ],
+        };
+
+        // Datos de productos
+        const productosPorFamilia = {
+            todos: [
+                { id: 1, nombre: 'Coca Cola', precio: 1200, icono: '🥤', familia: 'bebidas' },
+                { id: 2, nombre: 'Agua', precio: 800, icono: '💧', familia: 'bebidas' },
+                { id: 3, nombre: 'Cerveza', precio: 2000, icono: '🍺', familia: 'bebidas' },
+                { id: 4, nombre: 'Café', precio: 1000, icono: '☕', familia: 'bebidas' },
+                { id: 5, nombre: 'Ensalada César', precio: 3200, icono: '🥗', familia: 'entradas' },
+                { id: 6, nombre: 'Bruschetta', precio: 2800, icono: '🍅', familia: 'entradas' },
+                { id: 7, nombre: 'Sopa de Verduras', precio: 2500, icono: '🥣', familia: 'sopas' },
+                { id: 8, nombre: 'Sopa de Pollo', precio: 3000, icono: '🍲', familia: 'sopas' },
+                { id: 9, nombre: 'Crema de Champiñones', precio: 2800, icono: '🍄', familia: 'sopas' },
+                { id: 10, nombre: 'Sopa Mariscos', precio: 4500, icono: '🦐', familia: 'sopas' },
+                { id: 11, nombre: 'Hamburguesa', precio: 4500, icono: '🍔', familia: 'platos' },
+                { id: 12, nombre: 'Pizza', precio: 5500, icono: '🍕', familia: 'platos' },
+                { id: 13, nombre: 'Pasta', precio: 4000, icono: '🍝', familia: 'platos' },
+                { id: 14, nombre: 'Bife', precio: 6500, icono: '🥩', familia: 'platos' },
+                { id: 15, nombre: 'Pastel', precio: 2500, icono: '🍰', familia: 'postres' },
+                { id: 16, nombre: 'Helado', precio: 1800, icono: '🍦', familia: 'postres' },
+                { id: 17, nombre: 'Tiramisú', precio: 3000, icono: '🧁', familia: 'postres' },
+            ],
+            bebidas: [
+                { id: 1, nombre: 'Coca Cola', precio: 1200, icono: '🥤', familia: 'bebidas' },
+                { id: 2, nombre: 'Agua', precio: 800, icono: '💧', familia: 'bebidas' },
+                { id: 3, nombre: 'Cerveza', precio: 2000, icono: '🍺', familia: 'bebidas' },
+                { id: 4, nombre: 'Café', precio: 1000, icono: '☕', familia: 'bebidas' },
+            ],
+            entradas: [
+                { id: 5, nombre: 'Ensalada César', precio: 3200, icono: '🥗', familia: 'entradas' },
+                { id: 6, nombre: 'Bruschetta', precio: 2800, icono: '🍅', familia: 'entradas' },
+            ],
+            sopas: [
+                { id: 7, nombre: 'Sopa de Verduras', precio: 2500, icono: '🥣', familia: 'sopas' },
+                { id: 8, nombre: 'Sopa de Pollo', precio: 3000, icono: '🍲', familia: 'sopas' },
+                { id: 9, nombre: 'Crema de Champiñones', precio: 2800, icono: '🍄', familia: 'sopas' },
+                { id: 10, nombre: 'Sopa Mariscos', precio: 4500, icono: '🦐', familia: 'sopas' },
+            ],
+            platos: [
+                { id: 11, nombre: 'Hamburguesa', precio: 4500, icono: '🍔', familia: 'platos' },
+                { id: 12, nombre: 'Pizza', precio: 5500, icono: '🍕', familia: 'platos' },
+                { id: 13, nombre: 'Pasta', precio: 4000, icono: '🍝', familia: 'platos' },
+                { id: 14, nombre: 'Bife', precio: 6500, icono: '🥩', familia: 'platos' },
+            ],
+            postres: [
+                { id: 15, nombre: 'Pastel', precio: 2500, icono: '🍰', familia: 'postres' },
+                { id: 16, nombre: 'Helado', precio: 1800, icono: '🍦', familia: 'postres' },
+                { id: 17, nombre: 'Tiramisú', precio: 3000, icono: '🧁', familia: 'postres' },
+            ]
+        };
+
+        // Función para cargar mesas de un salón
+        function cargarMesasSalon(salon) {
+            const grid = document.getElementById('mesas-grid');
+            if (!grid) return;
+            
+            // Actualizar título del salón
+            const salonNames = {
+                salon1: 'Salón Principal',
+                salon2: 'Terraza',
+                salon3: 'Sala Privada'
+            };
+            const titleElement = document.getElementById('active-salon-name');
+            if (titleElement) {
+                titleElement.textContent = salonNames[salon];
+            }
+            
+            // Actualizar botones de salón activos
+            document.querySelectorAll('.salon-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.salon === salon) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            grid.innerHTML = '';
+            const mesas = mesasPorSalon[salon] || [];
+            
+            mesas.forEach(mesa => {
+                const card = document.createElement('div');
+                card.className = 'mesa-card';
+                if (mesa.estado !== 'libre') {
+                    card.classList.add(mesa.estado);
+                }
+                
+                card.innerHTML = `
+                    <div class="mesa-numero">${mesa.numero}</div>
+                    <div class="mesa-estado">${mesa.estado}</div>
+                `;
+                
+                card.addEventListener('click', function() {
+                    // FASE 3: Hacer click en tab Productos
+                    const productosTab = document.querySelector('[data-section="productos"]');
+                    if (productosTab) {
+                        productosTab.click();
+                    }
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Función para cargar productos
+        function cargarProductos(familia) {
+            const grid = document.getElementById('productos-grid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            const productos = productosPorFamilia[familia] || productosPorFamilia['todos'];
+            
+            productos.forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'producto-card';
+                card.innerHTML = `
+                    <div class="producto-icono">${producto.icono}</div>
+                    <div class="producto-nombre">${producto.nombre}</div>
+                    <div class="producto-precio">₡${producto.precio}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Función unificada para autenticación (funciona desde ambos puntos de entrada)
+        function autenticarUsuario(nombreEmpleado, esLoginPrincipal = false) {
+            if (!nombreEmpleado) return;
+            
+            // Establecer el empleado actual
+            empleadoActual = { nombre: nombreEmpleado };
+            
+            // Actualizar el dropdown del switcher de usuario
+            const userSelector = document.getElementById('user-selector');
+            if (userSelector) {
+                userSelector.value = nombreEmpleado;
+            }
+            
+            // Si es login principal, ocultar pantalla de login y mostrar POS
+            if (esLoginPrincipal) {
+                const loginScreen = document.getElementById('login-screen');
+                const posWorkspace = document.getElementById('main-pos-workspace');
+                
+                if (loginScreen && posWorkspace) {
+                    loginScreen.style.display = 'none';
+                    posWorkspace.style.display = 'block';
+                }
+                
+                // Programáticamente hacer click en tab "Salones"
+                const salonesTab = document.querySelector('[data-section="salones"]');
+                if (salonesTab) {
+                    setTimeout(() => {
+                        salonesTab.click();
+                    }, 100);
+                }
+            } else {
+                // Si es cambio de usuario dentro del sistema, recargar la lista
+                cargarUsuariosGestion();
+            }
+            
+            console.log('Usuario autenticado:', nombreEmpleado, 'Login principal:', esLoginPrincipal);
+        }
+
+        // Función para cambiar usuario activo desde el dropdown (para compatibilidad)
+        function cambiarUsuarioActivo(nombreUsuario) {
+            autenticarUsuario(nombreUsuario, false);
+        }
+
+        // Función para login principal (para compatibilidad)
+        function seleccionarEmpleadoClick(nombreEmpleado) {
+            autenticarUsuario(nombreEmpleado, true);
+        }
+
+        // Configurar eventos de navegación inline
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar event listeners para cards de login
+            document.querySelectorAll('#employees-grid .empleado-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const nombreEmpleado = this.getAttribute('data-empleado');
+                    console.log('Click en login card:', nombreEmpleado);
+                    autenticarUsuario(nombreEmpleado, true);
+                });
+                // Añadir cursor pointer
+                card.style.cursor = 'pointer';
+            });
+
+            // Configurar navegación principal
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    
+                    // Validar empleado (permitir acceso a empleados section sin login)
+                    if (section !== 'empleados' && !empleadoActual) {
+                        alert('⚠️ Primero debe seleccionar un empleado en la pantalla de login');
+                        return;
+                    }
+                    
+                    // Actualizar tabs activos
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar sección correspondiente
+                    document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+                    const sectionElement = document.getElementById(`section-${section}`);
+                    if (sectionElement) {
+                        sectionElement.classList.add('active');
+                    }
+                    
+                    // Cargar datos según la sección
+                    if (section === 'salones') {
+                        cargarMesasSalon('salon1');
+                    } else if (section === 'productos') {
+                        cargarProductos('todos');
+                    } else if (section === 'empleados') {
+                        cargarUsuariosGestion();
+                    }
+                });
+            });
+
+            // Configurar botones de selección de salón
+            document.querySelectorAll('.salon-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const salon = this.dataset.salon;
+                    
+                    // Actualizar estado del salón actual
+                    salonActual = salon;
+                    
+                    // Actualizar visualmente los botones de salón
+                    document.querySelectorAll('.salon-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Actualizar el título del salón
+                    const salonNames = {
+                        salon1: 'Salón Principal',
+                        salon2: 'Terraza',
+                        salon3: 'Sala Privada'
+                    };
+                    const titleElement = document.getElementById('active-salon-name');
+                    if (titleElement) {
+                        titleElement.textContent = salonNames[salon];
+                    }
+                    
+                    // Cargar las mesas del salón seleccionado
+                    cargarMesasSalon(salon);
+                });
+            });
+        });
+    </script>
+    <script src="tpv-solvermedia.js?v=6"></script>
+</body>
+</html>

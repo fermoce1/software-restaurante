@@ -1,0 +1,13 @@
+{
+  "name": "sanmy-conta",
+  "version": "1.0.0",
+  "description": "Sanmy Conta — sistema contable para contadores Costa Rica",
+  "main": "server-conta.js",
+  "scripts": {
+    "start": "node server-conta.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,93 @@
+====================================
+RESPALDO SANMY 9 — RESTAURANTES TPV
+====================================
+
+Versión:     Sanmy 9
+Fecha:       15 de junio de 2026
+Hora:        15:40
+Carpeta:     respaldo_sanmy9_2026-06-15_15-40
+Motivo:      Respaldo antes de cuentas separadas y continuar desarrollo
+
+====================================
+ARCHIVOS RESPALDADOS
+====================================
+
+INTERFAZ Y LÓGICA:
+- tpv-solvermedia.html — Interfaz principal TPV
+- tpv-solvermedia.js, tpv-solvermedia.css, tpv-solvermedia-new.css
+- sanmy-api.js — Cliente API REST
+- sanmy-tpv-integration.js — Integración HTML ↔ SQLite
+- sanmy-print.js — Impresión recibos / tickets
+- licencia-sanmy.js — Sistema de licencias
+- generador-licencias.html
+
+BACKEND (Node.js + SQLite):
+- server.js
+- package.json, package-lock.json
+- api/routes.js — API REST completa
+- db/database.js — Módulo SQLite + inventario
+- data/sanmy.db — Base de datos con datos actuales
+
+BASE DE DATOS (esquema):
+- database-schema.sql
+- DATABASE_DOCUMENTATION.md
+
+LANZADORES:
+- ABRIR-SISTEMA.bat, INICIAR-SANMY.bat, INICIAR-SERVIDOR.bat
+- INSTALAR-SANMY.bat, PROBAR-SANMY.bat
+- ACTIVAR-LICENCIA.bat, ABRIR-PCID.bat, OBTENER-ID-EQUIPO.bat
+- CREAR-ICONO-ESCRITORIO.bat
+
+REFERENCIA / PROTOTIPOS:
+- tpv-completo.html, tpv-estilos.css, tpv-script.js
+- index.html, estilos.css, script.js, ultimo_codigo.txt
+- drag-drop.js, drag-drop.css
+
+====================================
+ESTADO DEL SISTEMA AL MOMENTO DEL RESPALDO
+====================================
+
+NOMBRE: Sanmy 9 — Restaurantes TPV
+URL:    http://localhost:3000
+
+FUNCIONALIDADES INCLUIDAS:
+- Backend Node.js + SQLite (local y red)
+- Empleados, salones, mesas, comandas, cobro
+- Facturación: familias, productos, cuenta en mesa
+- Venta Expres (mostrador)
+- Inventario: descuento al cobrar, stock en pantalla
+- Cobro: efectivo, tarjeta, SINPE, vuelto
+- Opciones cobro: recibo, factura, correo, factura electrónica (checks)
+- Observaciones cocina (teclado oculto hasta botón Teclado)
+- Mantenimiento: productos, familias, salones (crear/editar/borrar)
+- Configuración: licencia, familias, salones, impresoras, diseño ticket
+- Persistencia sesión (F5 / sessionStorage)
+- Icono escritorio + instalador (carpeta instalador/ no incluida)
+
+PENDIENTE / NO INCLUIDO EN ESTA VERSIÓN:
+- Cuentas separadas en la misma mesa
+- Corte de caja y reportes
+- Factura electrónica Hacienda (integración real)
+- Módulos config stub: empleados, formas pago, inventario UI
+
+====================================
+INSTRUCCIONES DE RECUPERACIÓN
+====================================
+
+1. Copiar el contenido de esta carpeta a:
+   C:\Users\tecnosur\restaurante-prototipo\
+
+2. En la carpeta principal ejecutar:
+   npm install
+
+3. Iniciar con ABRIR-SISTEMA.bat o:
+   npm start
+
+4. Abrir http://localhost:3000 y verificar
+
+Carpeta original: C:\Users\tecnosur\restaurante-prototipo\
+Carpeta respaldo: C:\Users\tecnosur\restaurante-prototipo\respaldo_sanmy9_2026-06-15_15-40\
+
+====================================
+FIN DEL REGISTRO — SANMY 9
+====================================
